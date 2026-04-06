@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ Language Topics</title>
+  <body>
+
+  <header>C++ Language Topics</header>
+
+  <div class="container">
+    <a href="arrays.html" class="card">Single Dimension Arrays</a><br>
+    <a href="functions.html" class="card">Functions</a><br>
+    <a href="strings.html" class="card">Strings</a><br>
+    <a href="multi_arrays.html" class="card">Multi-Dimension Arrays</a><br>
+    <a href="basic.html" class="card">BASIC PROGRAMING CONSTRUCTS</a><br>
+    <a href="inheritance.html" class="card">INHERITANCE</a><br>
+    <a href="data_conversion.html" class="card">data_conversion</a><br>
+     <a href="object_oriented_programing.html" class="card">OBJECT ORIENTED PROGRAMING</a><br>
+    <a href="operator_overloading.html" class="card">OPERATOR OVERLOADING</a><br>
+    <a href="virtual_functions.html" class="card">VIRTUAL FUNCTIONS</a><br>
+    <a href="file_handling.html" class="card">FILE HANDLING</a><br>  
+  </div>
+</body>
+  
+  -----------------------------------------------------------------------------------------
+<style >
+
+    header {
+  background-color: #003a86;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.intro {
+  background-color: #e0f3ff;
+  padding: 20px;
+  margin: 20px auto;
+  text-align: center;
+  width: 80%;
+  border-radius: 30px;
+  border: 1px solid red;
+}
+
+.intro h1 {
+  margin: 0;
+  color: blue;
+  font-size: 40px;
+}
+
+.intro p {
+  color: blue;
+  font-size: 20px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #003a86;
+  border-radius: 10px;
+  width: 220px;
+  margin: 15px;
+  padding: 15px;
+  text-align: center;
+  color: #003a86;
+  font-weight: bold;
+}
+ 
+
+</style>
+----------------------------------------------------------------------------------------------------------------------------
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ LANGUAGE - Single Dimensional Array Programs</title>
+<style>
+body {
+  margin: 40px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+    background-image: url("11.jpg");
+  
+  
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+h1 {
+  text-align: center;
+  color: #00f7ff;
+  font-weight: 800;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+ol {
+width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.253);
+    border-radius: 12px;
+}
+li {
+  margin-bottom: 30px;
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: #000000;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 10px;
+  border-radius: 6px;
+}
+.answer-link {
+  color: #398fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 8px;
+  text-decoration: none;
+}
+.answer-link:hover {
+  text-decoration: underline;
+}
+textarea {
+  width: 100%;
+  height: 320px;
+  display: none;
+  background-color: #fffcfc;
+  color: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 1em;
+  padding: 10px;
+}
+.back-home {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+.back-home button {
+  background-color: #01fff2;
+  color: #000;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1em;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.back-home button:hover {
+  background-color: #0076fd;
+}
+</style>
+</head>
+
+<body>
+<h1>C++ LANGUAGE - Single Dimensional Array Practice Programs</h1>
+
+<ol>
+  <li>1. Program to Swapping Pair of Characters <br>
+    <span class="answer-link" onclick="toggleAnswer(1)">Answer</span>
+    <textarea id="answer1" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    char temp;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    for(int i=0; str[i]!='\0'; i=i+2)
+    {
+        if(str[i+1]!='\0')
+        {
+            temp = str[i];
+            str[i] = str[i+1];
+            str[i+1] = temp;
+        }
+    }
+
+    cout<<"After swapping: "<<str;
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello
+After swapping: ehllo 
+    </textarea>
+  </li>
+
+  <li>2. Program to Check if a String contains only digits.<br>
+    <span class="answer-link" onclick="toggleAnswer(2)">Answer</span>
+    <textarea id="answer2" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i, flag = 1;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i]<'0' || str[i]>'9')
+        {
+            flag = 0;
+            break;
+        }
+    }
+
+    if(flag == 1)
+        cout<<"Only digits";
+    else
+        cout<<"Not only digits";
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: 234
+Only digits 
+    </textarea>
+  </li>
+
+  <li>3.Program to remove all occurrences of a given character from input String .<br>
+    <span class="answer-link" onclick="toggleAnswer(3)">Answer</span>
+    <textarea id="answer3" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50], ch;
+    int i, j=0;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    cout<<"Enter character to remove: ";
+    cin>>ch;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i] != ch)
+        {
+            str[j] = str[i];
+            j++;
+        }
+    }
+
+    str[j] = '\0';
+
+    cout<<"After removing: "<<str;
+
+    return 0;
+}
+OUTPUT:
+
+Enter string: hello
+Enter character to remove: o
+After removing: hell
+
+    </textarea>
+  </li>
+
+  <li>4.Program to Add Characters to a String .<br>
+    <span class="answer-link" onclick="toggleAnswer(4)">Answer</span>
+    <textarea id="answer4" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    char ch;
+    int i;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    cout<<"Enter character: ";
+    cin>>ch;
+
+    // find end of string
+    for(i=0; str[i] != '\0'; i++)
+    {
+        // just move forward
+    }
+
+    // add character
+    str[i] = ch;
+    i++;
+    str[i] = '\0';
+
+    cout<<"New string: "<<str;
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: bye
+Enter character: h
+New string: byeh 
+
+
+    </textarea>
+  </li>
+
+  <li>5.Program to check whether a string is a Palindrome .<br>
+    <span class="answer-link" onclick="toggleAnswer(5)">Answer</span>
+    <textarea id="answer5" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i, j, flag = 1;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    // find length
+    for(i=0; str[i]!='\0'; i++);
+    
+    j = i - 1;
+
+    // check
+    for(i=0; i<j; i++, j--)
+    {
+        if(str[i] != str[j])
+        {
+            flag = 0;
+            break;
+        }
+    }
+
+    if(flag==1)
+        cout<<"Palindrome";
+    else
+        cout<<"Not Palindrome";
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: Neha
+Not Palindrome
+
+Enter string: madam
+Palindrome
+
+    </textarea>
+  </li>
+
+  <li>6.Program to Convert Enum to String <br>
+    <span class="answer-link" onclick="toggleAnswer(6)">Answer</span>
+    <textarea id="answer6" readonly>
+#include<iostream>
+using namespace std;
+
+enum Day { MON, TUE, WED };
+
+int main()
+{
+    int d;
+
+    cout<<"Enter number (0-2): ";
+    cin>>d;
+
+    if(d==0)
+        cout<<"MONDAY";
+    else if(d==1)
+        cout<<"TUESDAY";
+    else if(d==2)
+        cout<<"WEDNESDAY";
+
+    return 0;
+}
+
+OUTOUT:
+Enter number (0-2): 2
+WEDNESDAY
+
+    </textarea>
+  </li>
+
+  <li>7.Program to count number of words in a String? .<br>
+    <span class="answer-link" onclick="toggleAnswer(7)">Answer</span>
+    <textarea id="answer7" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i, count = 1;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i] != '\0'; i++)
+    {
+        if(str[i] == ' ')
+            count++;
+    }
+
+    cout<<"Number of words: "<<count;
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: I am student
+Number of words: 3
+
+    </textarea>
+  </li>
+
+  <li>8. Program to count the total number of characters in a string.<br>
+    <span class="answer-link" onclick="toggleAnswer(8)">Answer</span>
+    <textarea id="answer8" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i, count = 0;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i] != '\0'; i++)
+    {
+        count++;
+    }
+
+    cout<<"Total characters: "<<count;
+
+    return 0;
+}
+
+OUTPUT:
+Enter string: Hello
+Total characters: 5
+
+    </textarea>
+  </li>
+
+  <li>9.Program to count the total number of punctuation characters exists in a String .<br>
+    <span class="answer-link" onclick="toggleAnswer(9)">Answer</span>
+    <textarea id="answer9" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i, count = 0;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i] != '\0'; i++)
+    {
+        if(str[i]=='.' || str[i]==',' || str[i]=='!' || 
+           str[i]=='?' || str[i]==';' || str[i]==':')
+        {
+            count++;
+        }
+    }
+
+    cout<<"Punctuation count: "<<count;
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: Hello, how are you?
+Punctuation count: 2 
+    </textarea>
+  </li>
+
+  <li>10. Program to print the smallest element in an array<br>
+    <span class="answer-link" onclick="toggleAnswer(10)">Answer</span>
+    <textarea id="answer10" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[100];
+
+    cout << "Enter elements:\n";
+    for(int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    // Assume first element is smallest
+    int smallest = arr[0];
+
+    for(int i = 1; i < n; i++) {
+        if(arr[i] < smallest) {
+            smallest = arr[i];
+        }
+    }
+
+    cout << "Smallest element is: " << smallest;
+
+    return 0;
+}
+
+Input:
+
+Enter number of elements: 5
+Enter elements:
+10 4 7 2 8
+
+Output:
+
+Smallest element is: 2
+    </textarea>
+  </li>
+
+  <li>11. Program to determine whether one string is a rotation of another.<br>
+    <span class="answer-link" onclick="toggleAnswer(11)">Answer</span>
+    <textarea id="answer11" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char s1[50], s2[50], temp[100];
+    int i, j, found = 0;
+
+    cout<<"Enter first string: ";
+    cin>>s1;
+
+    cout<<"Enter second string: ";
+    cin>>s2;
+
+    // copy s1
+    for(i=0; s1[i]!='\0'; i++)
+    {
+        temp[i] = s1[i];
+    }
+
+    // add s1 again
+    for(j=0; s1[j]!='\0'; j++)
+    {
+        temp[i+j] = s1[j];
+    }
+
+    temp[i+j] = '\0';
+
+    // check s2 inside temp
+    for(i=0; temp[i]!='\0'; i++)
+    {
+        for(j=0; s2[j]!='\0'; j++)
+        {
+            if(temp[i+j] != s2[j])
+                break;
+        }
+
+        if(s2[j]=='\0')
+        {
+            found = 1;
+            break;
+        }
+    }
+
+    if(found==1)
+        cout<<"Rotation";
+    else
+        cout<<"Not Rotation";
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter first string: abcde
+Enter second string: eabcd
+Rotation.
+    </textarea>
+  </li>
+
+  <li>12.Program to divide a string in 'N' equal parts. .<br>
+    <span class="answer-link" onclick="toggleAnswer(12)">Answer</span>
+    <textarea id="answer12" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int n, i, j, len=0;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    cout<<"Enter parts: ";
+    cin>>n;
+
+    // find length
+    for(i=0; str[i]!='\0'; i++)
+        len++;
+
+    if(len % n != 0)
+    {
+        cout<<"Not possible";
+        return 0;
+    }
+
+    int size = len / n;
+
+    // print parts
+    for(i=0; i<len; i=i+size)
+    {
+        for(j=0; j<size; j++)
+            cout<<str[i+j];
+
+        cout<<endl;
+    }
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: abcdef
+Enter parts: 3
+ab
+cd
+ef
+
+    </textarea>
+  </li>
+
+  <li>13.Program to find all the permutations of a string .<br>
+    <span class="answer-link" onclick="toggleAnswer(13)">Answer</span>
+    <textarea id="answer13" readonly>
+#include<iostream>
+using namespace std;
+
+void swap(char &a, char &b)
+{
+    char temp = a;
+    a = b;
+    b = temp;
+}
+
+void permute(char str[], int l, int r)
+{
+    int i;
+
+    if(l == r)
+    {
+        cout<<str<<endl;
+        return;
+    }
+
+    for(i = l; i <= r; i++)
+    {
+        swap(str[l], str[i]);
+        permute(str, l+1, r);
+        swap(str[l], str[i]);   // back
+    }
+}
+
+int main()
+{
+    char str[10];
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    int len = 0;
+    while(str[len] != '\0')
+        len++;
+
+    permute(str, 0, len-1);
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: abc
+abc
+acb
+bac
+bca
+cba
+cab
+    </textarea>
+  </li>
+
+<li>14. Program to find maximum and minimum occurring character in a string.<br>
+    <span class="answer-link" onclick="toggleAnswer(14)">Answer</span>
+    <textarea id="answer14" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i, j, count, max=0, min=100;
+    char maxc, minc;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        count = 0;
+
+        for(j=0; str[j]!='\0'; j++)
+        {
+            if(str[i] == str[j])
+                count++;
+        }
+
+        if(count > max)
+        {
+            max = count;
+            maxc = str[i];
+        }
+
+        if(count < min)
+        {
+            min = count;
+            minc = str[i];
+        }
+    }
+
+    cout<<"Max char: "<<maxc<<endl;
+    cout<<"Min char: "<<minc;
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello
+Max char: l
+Min char: h% 
+    </textarea>
+  </li>
+
+
+  <li>15. Program to find Reverse of the string.<br>
+    <span class="answer-link" onclick="toggleAnswer(15)">Answer</span>
+    <textarea id="answer15" readonly>
+#include<iostream>
+#include<cstring>
+
+using namespace std;
+
+int main()
+{
+   
+    char arr[50],str[50];
+    int i,l,j=0;
+    cout<<"Enter a string : ";
+    cin.getline(arr,50);
+    
+    l=strlen(arr);
+    for(i=l-1 ; i>=0 ; i-- )
+    {
+        str[j]=arr[i];
+        j++;
+    }
+    str[j] = '\0'; 
+    cout<<str;
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello
+olleh
+
+    </textarea>
+  </li>
+
+  <li>16.Program to find the duplicate characters in a string .<br>
+    <span class="answer-link" onclick="toggleAnswer(16)">Answer</span>
+    <textarea id="answer16" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i, j;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    cout<<"Duplicate characters: ";
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        for(j=i+1; str[j]!='\0'; j++)
+        {
+            if(str[i] == str[j])
+            {
+                cout<<str[i]<<" ";
+                break;   // print once
+            }
+        }
+    }
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello
+Duplicate characters: l 
+
+    </textarea>
+  </li>
+
+  <li>17. Program to find the frequency of characters.<br>
+    <span class="answer-link" onclick="toggleAnswer(17)">Answer</span>
+    <textarea id="answer17" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i, j, count;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        count = 0;
+
+        for(j=0; str[j]!='\0'; j++)
+        {
+            if(str[i] == str[j])
+                count++;
+        }
+
+        cout<<str[i]<<" = "<<count<<endl;
+    }
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello
+h = 1
+e = 1
+l = 2
+l = 2
+o = 1
+
+    </textarea>
+  </li>
+
+  <li>18. Program to find the largest and smallest word in a string.<br>
+    <span class="answer-link" onclick="toggleAnswer(18)">Answer</span>
+    <textarea id="answer18" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i=0, len=0;
+    int max=0, min=100;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    // find max and min length
+    while(str[i]!='\0')
+    {
+        if(str[i]==' ')
+        {
+            if(len > max) max = len;
+            if(len < min) min = len;
+            len = 0;
+        }
+        else
+        {
+            len++;
+        }
+        i++;
+    }
+
+    if(len > max) max = len;
+    if(len < min) min = len;
+
+    // print largest word
+    cout<<"Largest word: ";
+    i=0; len=0;
+    while(str[i]!='\0')
+    {
+        if(str[i]==' ')
+        {
+            if(len == max)
+            {
+                for(int j=i-len; j<i; j++)
+                    cout<<str[j];
+                break;
+            }
+            len=0;
+        }
+        else len++;
+
+        i++;
+    }
+
+    // print smallest word
+    cout<<endl<<"Smallest word: ";
+    i=0; len=0;
+    while(str[i]!='\0')
+    {
+        if(str[i]==' ')
+        {
+            if(len == min)
+            {
+                for(int j=i-len; j<i; j++)
+                    cout<<str[j];
+                break;
+            }
+            len=0;
+        }
+        else len++;
+
+        i++;
+    }
+
+    return 0;
+}
+OUTPUT:
+
+Enter string: I am learning cpp
+Largest word: learning
+Smallest word: I
+
+    </textarea>
+  </li>
+
+<li>19. Program to find the longest repeating sequence in a string.<br>
+    <span class="answer-link" onclick="toggleAnswer(19)">Answer</span>
+    <textarea id="answer19" readonly>
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i, j, count, max = 0;
+    char maxc;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        count = 0;
+
+        for(j=0; str[j]!='\0'; j++)
+        {
+            if(str[i] == str[j])
+                count++;
+        }
+
+        if(count > max)
+        {
+            max = count;
+            maxc = str[i];
+        }
+    }
+
+    cout<<"Longest repeating character: "<<maxc;
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello
+Longest repeating character: l
+
+    </textarea>
+  </li>
+
+  <li>20. Program to Get a Character From the Given String.<br>
+    <span class="answer-link" onclick="toggleAnswer(20)">Answer</span>
+    <textarea id="answer20" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50];
+    int i;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    cout<<"Characters are: ";
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        cout<<str[i]<<"  ";
+    }
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello
+Characters are: h  e  l  l  o 
+
+    </textarea>
+  </li>
+
+  <li>21. Program to Insert a string into another string.<br>
+    <span class="answer-link" onclick="toggleAnswer(21)">Answer</span>
+    <textarea id="answer21" readonly>
+
+#include<iostream>
+#include<cstring>
+using namespace std;
+
+int main()
+{
+    char str1[100], str2[50];
+
+    cout<<"Enter first string: ";
+    cin>>str1;
+
+    cout<<"Enter second string: ";
+    cin>>str2;
+
+    strcat(str1, str2);
+
+    cout<<"New string: "<<str1;
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter first string: hello
+Enter second string: bye
+New string: hellobye
+
+    </textarea>
+  </li>
+
+  <li>22.Program to Print a New Line in String (Each word in newline) .<br>
+    <span class="answer-link" onclick="toggleAnswer(22)">Answer</span>
+    <textarea id="answer22" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i]==' ')
+            cout<<endl;
+        else
+            cout<<str[i];
+    }
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello bye
+hello
+bye% 
+
+
+    </textarea>
+  </li>
+
+  <li>23. Program to Print even length words.<br>
+    <span class="answer-link" onclick="toggleAnswer(23)">Answer</span>
+    <textarea id="answer23" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i=0, len=0, start=0;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    while(str[i] != '\0')
+    {
+        if(str[i] == ' ')
+        {
+            if(len % 2 == 0)
+            {
+                for(int j=start; j<i; j++)
+                    cout<<str[j];
+                cout<<endl;
+            }
+            len = 0;
+            start = i + 1;
+        }
+        else
+        {
+            len++;
+        }
+        i++;
+    }
+
+    // last word
+    if(len % 2 == 0)
+    {
+        for(int j=start; j<i; j++)
+            cout<<str[j];
+    }
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: helloo
+helloo
+
+    </textarea>
+  </li>
+
+<li>24. Program to print smallest and biggest possible palindrome word in a given string.<br>
+    <span class="answer-link" onclick="toggleAnswer(24)">Answer</span>
+    <textarea id="answer24" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100], word[20];
+    int i=0, j=0;
+
+    char small[20]="", big[20]="";
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    while(1)
+    {
+        if(str[i]!=' ' && str[i]!='\0')
+        {
+            word[j]=str[i];
+            j++;
+        }
+        else
+        {
+            word[j]='\0';
+
+            // check palindrome
+            int len=j, flag=1;
+            for(int k=0; k<len/2; k++)
+            {
+                if(word[k]!=word[len-1-k])
+                    flag=0;
+            }
+
+            if(flag==1 && len>0)
+            {
+                if(small[0]=='\0' || len < strlen(small))
+                    strcpy(small,word);
+
+                if(big[0]=='\0' || len > strlen(big))
+                    strcpy(big,word);
+            }
+
+            j=0;
+
+            if(str[i]=='\0')
+                break;
+        }
+        i++;
+    }
+
+    if(small[0]=='\0')
+        cout<<"No palindrome word";
+    else
+    {
+        cout<<"Smallest: "<<small<<endl;
+        cout<<"Biggest: "<<big;
+    }
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: wow big level
+Smallest: wow
+Biggest: level%
+
+    </textarea>
+  </li>
+
+  <li>25. Program to remove all the white spaces from a string.<br>
+    <span class="answer-link" onclick="toggleAnswer(25)">Answer</span>
+    <textarea id="answer25" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    cout<<"New string: ";
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i] != ' ')
+            cout<<str[i];
+    }
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello bye
+New string: hellobye%
+
+    </textarea>
+  </li>
+
+  <li>26. Program to replace lower-case characters with upper-case and vice-versa.<br>
+    <span class="answer-link" onclick="toggleAnswer(26)">Answer</span>
+    <textarea id="answer26" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i] >= 'a' && str[i] <= 'z')
+            str[i] = str[i] - 32;   // small → capital
+
+        else if(str[i] >= 'A' && str[i] <= 'Z')
+            str[i] = str[i] + 32;   // capital → small
+    }
+
+    cout<<"New string: "<<str;
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello
+New string: HELLO
+
+    </textarea>
+  </li>
+
+  <li>27.Program to replace the spaces of a string with a specific character .<br>
+    <span class="answer-link" onclick="toggleAnswer(27)">Answer</span>
+    <textarea id="answer27" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100], ch;
+    int i;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    cout<<"Enter character: ";
+    cin>>ch;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i]==' ')
+            str[i]=ch;
+    }
+
+    cout<<"New string: "<<str;
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello bye
+Enter character: _
+New string: hello_bye
+
+    </textarea>
+  </li>
+
+  <li>28.Program to separate the Individual Characters from a String .<br>
+    <span class="answer-link" onclick="toggleAnswer(28)">Answer</span>
+    <textarea id="answer28" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        cout<<str[i]<<endl;
+    }
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello
+h
+e
+l
+l
+o
+
+    </textarea>
+  </li>
+
+<li>29. Program to Splitting into a number of sub-strings.<br>
+    <span class="answer-link" onclick="toggleAnswer(29)">Answer</span>
+    <textarea id="answer29" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int n, len=0, i, count=0;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    cout<<"Enter number of parts: ";
+    cin>>n;
+
+    // find length
+    for(i=0; str[i]!='\0'; i++)
+        len++;
+
+    if(len % n != 0)
+    {
+        cout<<"Not possible";
+        return 0;
+    }
+
+    int size = len / n;
+
+    cout<<"Substrings:"<<endl;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        cout<<str[i];
+        count++;
+
+        if(count == size)
+        {
+            cout<<endl;
+            count = 0;
+        }
+    }
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: abcdef
+Enter number of parts: 3
+Substrings:
+ab
+cd
+ef
+
+    </textarea>
+  </li>
+
+
+  <li>30. Program to swap two string variables without using third or temp variable..<br>
+    <span class="answer-link" onclick="toggleAnswer(30)">Answer</span>
+    <textarea id="answer30" readonly>
+
+#include<iostream>
+#include<cstring>
+using namespace std;
+
+int main()
+{
+    char a[100], b[100], temp[100];
+
+    cout<<"Enter first string: ";
+    cin>>a;
+
+    cout<<"Enter second string: ";
+    cin>>b;
+
+    strcpy(temp, a);
+    strcpy(a, b);
+    strcpy(b, temp);
+
+    cout<<"After swap:"<<endl;
+    cout<<"a = "<<a<<endl;
+    cout<<"b = "<<b;
+    
+    return 0;
+}
+
+OUTPUT:
+
+Enter first string: hey
+Enter second string: bye
+After swap:
+a = bye
+b = hey% 
+
+    </textarea>
+  </li>
+
+  <li>31. Read two String user input and check if first contains second?.<br>
+    <span class="answer-link" onclick="toggleAnswer(31)">Answer</span>
+    <textarea id="answer31" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char a[100], b[50];
+    int i, j, count;
+
+    cout<<"Enter first string: ";
+    cin>>a;
+
+    cout<<"Enter second string: ";
+    cin>>b;
+
+    for(i=0; a[i]!='\0'; i++)
+    {
+        count = 0;
+
+        for(j=0; b[j]!='\0'; j++)
+        {
+            if(a[i+j] == b[j])
+                count++;
+        }
+
+        if(count > 0 && count == j)
+        {
+            cout<<"Yes, it contains";
+            return 0;
+        }
+    }
+
+    cout<<"No, it does not contain";
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter first string: helllo
+Enter second string: lo
+Yes, it contains
+
+    </textarea>
+  </li>
+
+  <li>32.Reverse String Word by Word .<br>
+    <span class="answer-link" onclick="toggleAnswer(32)">Answer</span>
+    <textarea id="answer32" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[50], word[10][10];
+    int i=0, j=0, w=0;
+
+    cout<<"Enter string: ";
+    cin.getline(str,50);
+
+    // store words
+    while(str[i] != '\0')
+    {
+        if(str[i] != ' ')
+        {
+            word[w][j] = str[i];
+            j++;
+        }
+        else
+        {
+            word[w][j] = '\0';
+            w++;
+            j = 0;
+        }
+        i++;
+    }
+
+    word[w][j] = '\0';  // last word
+
+    // print reverse
+    for(i=w; i>=0; i--)
+    {
+        cout<<word[i]<<" ";
+    }
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello bye Neha
+Neha bye hello
+
+    </textarea>
+  </li>
+
+<li>33.Write a program to check if two Strings are created with same characters? .<br>
+    <span class="answer-link" onclick="toggleAnswer(33)">Answer</span>
+    <textarea id="answer33" readonly>
+
+#include<iostream>
+#include<cstring>
+using namespace std;
+
+int main()
+{
+    char a[50], b[50];
+    int i, j, found;
+
+    cout<<"Enter first string: ";
+    cin>>a;
+
+    cout<<"Enter second string: ";
+    cin>>b;
+
+    if(strlen(a) != strlen(b))
+    {
+        cout<<"Not same characters";
+        return 0;
+    }
+
+    for(i=0; a[i]!='\0'; i++)
+    {
+        found = 0;
+
+        for(j=0; b[j]!='\0'; j++)
+        {
+            if(a[i] == b[j])
+            {
+                found = 1;
+                break;
+            }
+        }
+
+        if(found == 0)
+        {
+            cout<<"Not same characters";
+            return 0;
+        }
+    }
+
+    cout<<"Same characters";
+
+    return 0;
+}
+
+OUTTPUT:
+
+Enter first string: hello
+Enter second string: hellr
+Not same characters
+
+    </textarea>
+  </li>
+
+  <li>34. Write a program to find out first non repeated character from input String?.<br>
+    <span class="answer-link" onclick="toggleAnswer(34)">Answer</span>
+    <textarea id="answer34" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i, j, count;
+
+    cout<<"Enter string: ";
+    cin>>str;
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        count = 0;
+
+        for(j=0; str[j]!='\0'; j++)
+        {
+            if(str[i] == str[j])
+                count++;
+        }
+
+        if(count == 1)
+        {
+            cout<<"First non-repeated character: "<<str[i];
+            return 0;
+        }
+    }
+
+    cout<<"No non-repeated character";
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello
+First non-repeated character: h
+
+Enter string: aabbcc
+No non-repeated character
+
+    </textarea>
+  </li>
+
+  <li>35. Write a C++ method to count all words in a string.<br>
+    <span class="answer-link" onclick="toggleAnswer(35)">Answer</span>
+    <textarea id="answer35" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i, count = 1;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i]==' ')
+            count++;
+    }
+
+    cout<<"Total words: "<<count;
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: I am learning cpp
+Total words: 4
+
+    </textarea>
+  </li>
+
+  <li>36. Write a C++ method to count all vowels in a string.<br>
+    <span class="answer-link" onclick="toggleAnswer(36)">Answer</span>
+    <textarea id="answer36" readonly>
+
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    char str[100];
+    int i, count = 0;
+
+    cout<<"Enter string: ";
+    cin.getline(str,100);
+
+    for(i=0; str[i]!='\0'; i++)
+    {
+        if(str[i]=='a' || str[i]=='e' || str[i]=='i' || 
+           str[i]=='o' || str[i]=='u' ||
+           str[i]=='A' || str[i]=='E' || str[i]=='I' || 
+           str[i]=='O' || str[i]=='U')
+        {
+            count++;
+        }
+    }
+
+    cout<<"Total vowels: "<<count;
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter string: hello
+Total vowels: 2
+
+    </textarea>
+  </li>
+
+  <li>37.Write a C++ Program to Sort Names in an Alphabetical Order .<br>
+    <span class="answer-link" onclick="toggleAnswer(37)">Answer</span>
+    <textarea id="answer37" readonly>
+
+#include<iostream>
+#include<cstring>
+using namespace std;
+
+int main()
+{
+    char name[5][20];
+    int i, j;
+
+    cout<<"Enter 5 names:\n";
+    for(i=0; i<5; i++)
+        cin>>name[i];
+
+    // sorting
+    for(i=0; i<5; i++)
+    {
+        for(j=i+1; j<5; j++)
+        {
+            if(strcmp(name[i], name[j]) > 0)
+            {
+                char temp[20];
+                strcpy(temp, name[i]);
+                strcpy(name[i], name[j]);
+                strcpy(name[j], temp);
+            }
+        }
+    }
+
+    cout<<"\nSorted names:\n";
+    for(i=0; i<5; i++)
+        cout<<name[i]<<endl;
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter 5 names:
+Ravi
+Aman
+Simran
+Karan
+Neha
+
+Sorted names:
+Aman
+Karan
+Neha
+Ravi
+Simran 
+
+    </textarea>
+  </li>
+
+<li>38.Write a C++ method to compute the future investment value at a given interest rate for a specified number of years.
+ .<br>
+    <span class="answer-link" onclick="toggleAnswer(38)">Answer</span>
+    <textarea id="answer38" readonly>
+#include<iostream>
+#include<cmath>
+using namespace std;
+
+double futureValue(double p, double r, int n)
+{
+    return p * pow(1 + r/100, n);
+}
+
+int main()
+{
+    double p, r;
+    int n;
+
+    cout<<"Enter amount: ";
+    cin>>p;
+
+    cout<<"Enter interest rate: ";
+    cin>>r;
+
+    cout<<"Enter years: ";
+    cin>>n;
+
+    cout<<"Future value: "<<futureValue(p, r, n);
+
+    return 0;
+}
+
+OUTPUT:
+
+Enter amount: 1000
+Enter rate: 10
+Enter years: 2
+
+Future value: 1210
+
+    </textarea>
+  </li>
+
+  <li>39.Write a C++ method to print characters between two characters (i.e. A to P). .<br>
+    <span class="answer-link" onclick="toggleAnswer(39)">Answer</span>
+    <textarea id="answer39" readonly>
+
+#include<iostream>
+#include<cstring>
+using namespace  std;
+void printchar(){
+    for(char c='A'; c<='P'; c++){
+        cout<<c<<"  ";
+    }}
+int main(){
+    printchar();
+    return 0;
+}
+
+ouput: 
+
+A  B  C  D  E  F  G  H  I  J  K  L  M  N  O  P  
+
+    </textarea>
+  </li>
+
+  <li>40.Write a C++ method to check whether a string is a valid password. .<br>
+    <span class="answer-link" onclick="toggleAnswer(40)">Answer</span>
+    <textarea id="answer40" readonly>
+
+#include<iostream>
+using namespace std;
+
+int checkPassword(char str[])
+{
+    int i=0, len=0, digit=0;
+
+    while(str[i] != '\0')
+    {
+        len++;
+
+        if(str[i] >= '0' && str[i] <= '9')
+            digit = 1;
+
+        i++;
+    }
+
+    if(len >= 6 && digit == 1)
+        return 1;
+    else
+        return 0;
+}
+
+int main()
+{
+    char pass[50];
+
+    cout<<"Enter password: ";
+    cin>>pass;
+
+    if(checkPassword(pass))
+        cout<<"Valid Password";
+    else
+        cout<<"Invalid Password";
+
+    return 0;
+}
+
+output:
+
+Enter password: abc123
+Valid Password
+
+    </textarea>
+  </li>
+
+  <li>41.Write a C++ method to display the current date and time. .<br>
+    <span class="answer-link" onclick="toggleAnswer(41)">Answer</span>
+    <textarea id="answer41" readonly>
+
+#include<iostream>
+#include<ctime>
+using namespace std;
+
+void show()
+{
+    time_t t = time(0);
+    tm *x = localtime(&t);
+
+    cout<<"Date: "<<x->tm_mday<<"/"<<x->tm_mon+1<<"/"<<x->tm_year+1900<<endl;
+    cout<<"Time: "<<x->tm_hour<<":"<<x->tm_min<<":"<<x->tm_sec;
+}
+
+int main()
+{
+    show();
+    return 0;
+}
+
+OUTPUT:
+
+ate: 28/3/2026
+Time: 23:45:30% 
+
+    </textarea>
+  </li>
+
+  <li>42.Write a C++ method that accepts three integers and returns true if one is the middle point between the other two integers, otherwise false .<br>
+    <span class="answer-link" onclick="toggleAnswer(42)">Answer</span>
+    <textarea id="answer42" readonly>
+#include<iostream>
+using namespace std;
+
+bool check(int a, int b, int c)
+{
+    if((a>b && a<c) || (a<c && a>b))
+        return true;
+
+    if((b>a && b<c) || (b<c && b>a))
+        return true;
+
+    if((c>a && c<b) || (c<b && c>a))
+        return true;
+
+    return false;
+}
+
+int main()
+{
+    int a,b,c;
+
+    cout<<"Enter 3 numbers: ";
+    cin>>a>>b>>c;
+
+    if(check(a,b,c))
+        cout<<"True";
+    else
+        cout<<"False";
+
+    return 0;
+}
+OUTPUT :
+
+Enter 3 numbers: 2 5 8
+True
+Enter 3 numbers: 5 5 5
+False
+
+    </textarea>
+  </li>
+</ol>
+
+
+<div class="back-home">
+  <button onclick="goHome()">⬅ Main Menu</button>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const textarea = document.getElementById("answer" + id);
+  textarea.style.display = textarea.style.display === "block" ? "none" : "block";
+}
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ Language Topics</title>
+  <body>
+
+  <header>C++ Language Topics</header>
+
+  <div class="container">
+    <a href="arrays.html" class="card">Single Dimension Arrays</a><br>
+    <a href="functions.html" class="card">Functions</a><br>
+    <a href="strings.html" class="card">Strings</a><br>
+    <a href="multi_arrays.html" class="card">Multi-Dimension Arrays</a><br>
+    <a href="basic.html" class="card">BASIC PROGRAMING CONSTRUCTS</a><br>
+    <a href="inheritance.html" class="card">INHERITANCE</a><br>
+    <a href="data_conversion.html" class="card">data_conversion</a><br>
+     <a href="object_oriented_programing.html" class="card">OBJECT ORIENTED PROGRAMING</a><br>
+    <a href="operator_overloading.html" class="card">OPERATOR OVERLOADING</a><br>
+    <a href="virtual_functions.html" class="card">VIRTUAL FUNCTIONS</a><br>
+    <a href="file_handling.html" class="card">FILE HANDLING</a><br>  
+  </div>
+</body>
+  
+  -----------------------------------------------------------------------------------------
+<style >
+
+    header {
+  background-color: #003a86;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.intro {
+  background-color: #e0f3ff;
+  padding: 20px;
+  margin: 20px auto;
+  text-align: center;
+  width: 80%;
+  border-radius: 30px;
+  border: 1px solid red;
+}
+
+.intro h1 {
+  margin: 0;
+  color: blue;
+  font-size: 40px;
+}
+
+.intro p {
+  color: blue;
+  font-size: 20px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #003a86;
+  border-radius: 10px;
+  width: 220px;
+  margin: 15px;
+  padding: 15px;
+  text-align: center;
+  color: #003a86;
+  font-weight: bold;
+}
+ 
+
+</style>
+----------------------------------------------------------------------------------------------------------------------------
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ LANGUAGE - Data conversion</title>
+<style>
+body {
+  margin: 40px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+    background-image: url("11.jpg");
+  
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+h1 {
+  text-align: center;
+  color: #00f7ff;
+  font-weight: 800;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+ol {
+width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.253);
+    border-radius: 12px;
+}
+li {
+  margin-bottom: 30px;
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: #000000;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 10px;
+  border-radius: 6px;
+}
+.answer-link {
+  color: #398fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 8px;
+  text-decoration: none;
+}
+.answer-link:hover {
+  text-decoration: underline;
+}
+textarea {
+  width: 100%;
+  height: 320px;
+  display: none;
+  background-color: #fffcfc;
+  color: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 1em;
+  padding: 10px;
+}
+.back-home {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+.back-home button {
+  background-color: #01fff2;
+  color: #000;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1em;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.back-home button:hover {
+  background-color: #0076fd;
+}
+</style>
+</head>
+
+<body>
+<h1>C++ LANGUAGE - Data conversion</h1>
+<ol>
+  <li>1. C++ Program to convert String to int <br>
+    <span class="answer-link" onclick="toggleAnswer(1)">Answer</span>
+    <textarea id="answer1" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s = "123";
+    int num = stoi(s);
+
+    cout << num + 10;
+    return 0;
+}
+
+Output:
+
+133
+    </textarea>
+  </li>
+
+  <li>2. C++ Program to convert String to int<br>
+    <span class="answer-link" onclick="toggleAnswer(2)">Answer</span>
+    <textarea id="answer2" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s = "123";
+    int num = stoi(s);
+
+    cout << num + 10;
+    return 0;
+}
+
+Output:
+
+133
+
+    </textarea>
+  </li>
+
+  <li>3.C++ Program to convert String to long<br>
+    <span class="answer-link" onclick="toggleAnswer(3)">Answer</span>
+    <textarea id="answer3" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int num = 123;
+    string s = to_string(num);
+
+    cout << s + "45";
+    return 0;
+}
+
+Output:
+
+12345
+    </textarea>
+  </li>
+
+  <li>4.C++ Program to convert long to String<br>
+    <span class="answer-link" onclick="toggleAnswer(4)">Answer</span>
+    <textarea id="answer4" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    string s = "123456";
+    long num = stol(s);
+
+    cout << num + 10;
+}
+
+Output:
+
+123466
+
+    </textarea>
+  </li>
+
+  <li>5.C++ Program to convert String to float<br>
+    <span class="answer-link" onclick="toggleAnswer(5)">Answer</span>
+    <textarea id="answer5" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    long num = 123456;
+    string s = to_string(num);
+
+    cout << s;
+}
+
+Output:
+
+123456
+    </textarea>
+  </li>
+
+  <li>6.C++ Program to convert String to float<br>
+    <span class="answer-link" onclick="toggleAnswer(6)">Answer</span>
+    <textarea id="answer6" readonly>
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    string s = "12.5";
+    float f = stof(s);
+
+    cout << f + 1;
+}
+
+Output:
+
+13.5
+    </textarea>
+  </li>
+
+  <li>7.C++ Program to convert String to double<br>
+    <span class="answer-link" onclick="toggleAnswer(7)">Answer</span>
+    <textarea id="answer7" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    float f = 12.5;
+    string s = to_string(f);
+
+    cout << s;
+}
+
+Output:
+
+12.500000
+
+    </textarea>
+  </li>
+
+  <li>8.C++ Program to convert double to String<br>
+    <span class="answer-link" onclick="toggleAnswer(8)">Answer</span>
+    <textarea id="answer8" readonly>
+
+        #include <iostream>
+using namespace std;
+
+int main() {
+    string s = "10.25";
+    double d = stod(s);
+
+    cout << d * 2;
+}
+
+Output:
+
+20.5
+    </textarea>
+  </li>
+
+  <li>9.C++ Program to convert double to String<br>
+    <span class="answer-link" onclick="toggleAnswer(9)">Answer</span>
+    <textarea id="answer9" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double d = 10.25;
+    string s = to_string(d);
+
+    cout << s;
+}
+
+Output:
+
+10.250000
+    </textarea>
+  </li>
+
+  <li>10. C++ Program to convert int to char<br>
+    <span class="answer-link" onclick="toggleAnswer(10)">Answer</span>
+    <textarea id="answer10" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    char c = '5';
+    int num = c - '0';
+
+    cout << num + 2;
+}
+
+Output:
+
+7
+    </textarea>
+  </li>
+
+  <li>11.C++ Program to convert Binary to Decimal<br>
+    <span class="answer-link" onclick="toggleAnswer(11)">Answer</span>
+    <textarea id="answer11" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    int binary = 1011, decimal = 0, i = 0;
+
+    while(binary != 0) {
+        int rem = binary % 10;
+        decimal += rem * pow(2, i);
+        binary /= 10;
+        i++;
+    }
+
+    cout << decimal;
+}
+
+Output:
+
+11
+    </textarea>
+  </li>
+
+  <li>12.C++ Program to convert Decimal to Binary<br>
+    <span class="answer-link" onclick="toggleAnswer(12)">Answer</span>
+    <textarea id="answer12" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    int binary = 1011, decimal = 0, i = 0;
+
+    while(binary != 0) {
+        int rem = binary % 10;
+        decimal += rem * pow(2, i);
+        binary /= 10;
+        i++;
+    }
+
+    cout << decimal;
+}
+
+Output:
+
+11
+
+    </textarea>
+  </li>
+
+  <li>13.C++ Program to convert Decimal to Binary<br>
+    <span class="answer-link" onclick="toggleAnswer(13)">Answer</span>
+    <textarea id="answer13" readonly>
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int num = 11, binary[10], i = 0;
+
+    while(num > 0) {
+        binary[i++] = num % 2;
+        num /= 2;
+    }
+
+    for(int j=i-1;j>=0;j--)
+        cout << binary[j];
+
+    return 0;
+}
+
+Output:
+
+1011
+    </textarea>
+  </li>
+
+<li>14. C++ Program to convert Hex to Decimal<br>
+    <span class="answer-link" onclick="toggleAnswer(14)">Answer</span>
+    <textarea id="answer14" readonly>
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    string hex = "1A";
+    int decimal = stoi(hex, 0, 16);
+
+    cout << decimal;
+}
+
+Output:
+
+26
+    </textarea>
+  </li>
+
+
+  <li>15.C++ Program to convert Octal to Decimal <br>
+    <span class="answer-link" onclick="toggleAnswer(15)">Answer</span>
+    <textarea id="answer15" readonly>
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int oct = 17;
+    int decimal = stoi(to_string(oct), 0, 8);
+
+    cout << decimal;
+}
+
+Output:
+
+15
+
+    </textarea>
+  </li>
+
+  <li>16. C++ Program to convert Octal to Decimal<br>
+    <span class="answer-link" onclick="toggleAnswer(16)">Answer</span>
+    <textarea id="answer16" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int oct = 17;
+    int decimal = stoi(to_string(oct), 0, 8);
+
+    cout << decimal;
+}
+
+Output:
+
+15
+
+
+    </textarea>
+  </li>
+    </ol>
+
+
+<div class="back-home">
+  <button onclick="goHome()">⬅ Main Menu</button>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const textarea = document.getElementById("answer" + id);
+  textarea.style.display = textarea.style.display === "block" ? "none" : "block";
+}
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+</body>
+</html>

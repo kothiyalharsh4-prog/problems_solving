@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ Language Topics</title>
+  <body>
+
+  <header>C++ Language Topics</header>
+
+  <div class="container">
+    <a href="arrays.html" class="card">Single Dimension Arrays</a><br>
+    <a href="functions.html" class="card">Functions</a><br>
+    <a href="strings.html" class="card">Strings</a><br>
+    <a href="multi_arrays.html" class="card">Multi-Dimension Arrays</a><br>
+    <a href="basic.html" class="card">BASIC PROGRAMING CONSTRUCTS</a><br>
+    <a href="inheritance.html" class="card">INHERITANCE</a><br>
+    <a href="data_conversion.html" class="card">data_conversion</a><br>
+     <a href="object_oriented_programing.html" class="card">OBJECT ORIENTED PROGRAMING</a><br>
+    <a href="operator_overloading.html" class="card">OPERATOR OVERLOADING</a><br>
+    <a href="virtual_functions.html" class="card">VIRTUAL FUNCTIONS</a><br>
+    <a href="file_handling.html" class="card">FILE HANDLING</a><br>  
+  </div>
+</body>
+  
+  -----------------------------------------------------------------------------------------
+<style >
+
+    header {
+  background-color: #003a86;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.intro {
+  background-color: #e0f3ff;
+  padding: 20px;
+  margin: 20px auto;
+  text-align: center;
+  width: 80%;
+  border-radius: 30px;
+  border: 1px solid red;
+}
+
+.intro h1 {
+  margin: 0;
+  color: blue;
+  font-size: 40px;
+}
+
+.intro p {
+  color: blue;
+  font-size: 20px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #003a86;
+  border-radius: 10px;
+  width: 220px;
+  margin: 15px;
+  padding: 15px;
+  text-align: center;
+  color: #003a86;
+  font-weight: bold;
+}
+ 
+
+</style>
+----------------------------------------------------------------------------------------------------------------------------
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ LANGUAGE - Single Dimensional Array Programs</title>
+<style>
+body {
+  margin: 40px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+    background-image: url("11.jpg");
+  
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+h1 {
+  text-align: center;
+  color: #00f7ff;
+  font-weight: 800;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+ol {
+width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.253);
+    border-radius: 12px;
+}
+li {
+  margin-bottom: 30px;
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: #000000;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 10px;
+  border-radius: 6px;
+}
+.answer-link {
+  color: #398fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 8px;
+  text-decoration: none;
+}
+.answer-link:hover {
+  text-decoration: underline;
+}
+textarea {
+  width: 100%;
+  height: 320px;
+  display: none;
+  background-color: #fffcfc;
+  color: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 1em;
+  padding: 10px;
+}
+.back-home {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+.back-home button {
+  background-color: #01fff2;
+  color: #000;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1em;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.back-home button:hover {
+  background-color: #0076fd;
+}
+</style>
+</head>
+
+
+<body>
+<h1>C++ LANGUAGE - BASIC PROGRAMING CONSTRUCTS</h1>
+
+<ol>
+    
+    <li>1. Program to print 'Hello World!' <br>
+      <span class="answer-link" onclick="toggleAnswer(1)">Answer</span>
+      <textarea id="answer1" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hello World!" << endl;
+    return 0;
+}
+
+Output:
+Hello World!
+      </textarea>
+    </li>
+
+    
+    <li>2. Program to print the sum of two numbers <br>
+      <span class="answer-link" onclick="toggleAnswer(2)">Answer</span>
+      <textarea id="answer2" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+    cout << "Sum: " << a + b << endl;
+    return 0;
+}
+
+Input: 5 7
+Output:
+Enter two numbers: 5 7
+Sum: 12
+      </textarea>
+    </li>
+
+    
+    <li>3. Program to display the product of two numbers <br>
+      <span class="answer-link" onclick="toggleAnswer(3)">Answer</span>
+      <textarea id="answer3" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+    cout << "Product: " << a * b << endl;
+    return 0;
+}
+
+Input: 4 6
+Output:
+Enter two numbers: 4 6
+Product: 24
+      </textarea>
+    </li>
+
+    
+    <li>4. Program to perform sum, multiply, subtract, divide, and remainder of two numbers <br>
+      <span class="answer-link" onclick="toggleAnswer(4)">Answer</span>
+      <textarea id="answer4" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+    cout << "Sum: " << a + b << endl;
+    cout << "Difference: " << a - b << endl;
+    cout << "Product: " << a * b << endl;
+    if(b != 0) {
+        cout << "Division: " << a / b << endl;
+        cout << "Remainder: " << a % b << endl;
+    } else {
+        cout << "Cannot divide by zero!" << endl;
+    }
+    return 0;
+}
+
+Input: 10 3
+Output:
+Enter two numbers: 10 3
+Sum: 13
+Difference: 7
+Product: 30
+Division: 3
+Remainder: 1
+      </textarea>
+    </li>
+
+
+    <li>5. Program to calculate average of five numbers <br>
+      <span class="answer-link" onclick="toggleAnswer(5)">Answer</span>
+      <textarea id="answer5" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int nums[5];
+    int sum = 0;
+    cout << "Enter five numbers: ";
+    for(int i=0; i<5; i++) {
+        cin >> nums[i];
+        sum += nums[i];
+    }
+    cout << "Average: " << sum/5.0 << endl;
+    return 0;
+}
+
+Input: 10 20 30 40 50
+Output:
+Enter five numbers: 10 20 30 40 50
+Average: 30
+      </textarea>
+    </li>
+
+
+    <li>6. Program to swap two variables <br>
+      <span class="answer-link" onclick="toggleAnswer(6)">Answer</span>
+      <textarea id="answer6" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b, temp;
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+    temp = a;
+    a = b;
+    b = temp;
+    cout << "After swapping: a=" << a << ", b=" << b << endl;
+    return 0;
+}
+
+Input: 5 8
+Output:
+Enter two numbers: 5 8
+After swapping: a=8, b=5
+      </textarea>
+    </li>
+
+    
+    <li>7. Program to convert decimal to binary <br>
+      <span class="answer-link" onclick="toggleAnswer(7)">Answer</span>
+      <textarea id="answer7" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter a decimal number: ";
+    cin >> n;
+    cout << "Binary: ";
+    for(int i=31; i>=0; i--) {
+        cout << ((n >> i) & 1);
+    }
+    cout << endl;
+    return 0;
+}
+
+Input: 13
+Output:
+Enter a decimal number: 13
+Binary: 00000000000000000000000000001101
+      </textarea>
+    </li>
+
+   
+    <li>8. Program to convert binary to decimal <br>
+      <span class="answer-link" onclick="toggleAnswer(8)">Answer</span>
+      <textarea id="answer8" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    long long bin;
+    int decimal = 0, i = 0;
+    cout << "Enter binary number: ";
+    cin >> bin;
+    while(bin != 0) {
+        decimal += (bin % 10) * pow(2, i);
+        bin /= 10;
+        i++;
+    }
+    cout << "Decimal: " << decimal << endl;
+    return 0;
+}
+
+Input: 1101
+Output:
+Enter binary number: 1101
+Decimal: 13
+      </textarea>
+    </li>
+
+    <li>9. Program to check if C++ is installed <br>
+      <span class="answer-link" onclick="toggleAnswer(9)">Answer</span>
+      <textarea id="answer9" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "C++ is installed and running!" << endl;
+    return 0;
+}
+
+Output:
+C++ is installed and running!
+      </textarea>
+    </li>
+
+    
+    <li>10. Program to compute the sum of digits of an integer <br>
+      <span class="answer-link" onclick="toggleAnswer(10)">Answer</span>
+      <textarea id="answer10" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, sum = 0;
+    cout << "Enter an integer: ";
+    cin >> n;
+    while(n != 0) {
+        sum += n % 10;
+        n /= 10;
+    }
+    cout << "Sum of digits: " << sum << endl;
+    return 0;
+}
+
+Input: 12345
+Output:
+Enter an integer: 12345
+Sum of digits: 15
+      </textarea>
+    </li>
+    <li>11. Program to compare two numbers <br>
+      <span class="answer-link" onclick="toggleAnswer(11)">Answer</span>
+      <textarea id="answer11" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+    if(a > b)
+        cout << a << " is greater than " << b << endl;
+    else if(b > a)
+        cout << b << " is greater than " << a << endl;
+    else
+        cout << "Both numbers are equal" << endl;
+    return 0;
+}
+
+Input: 7 5
+Output:
+Enter two numbers: 7 5
+7 is greater than 5
+      </textarea>
+    </li>
+
+    
+    <li>12. Program to count letters, spaces, numbers and other characters of a string <br>
+      <span class="answer-link" onclick="toggleAnswer(12)">Answer</span>
+      <textarea id="answer12" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str;
+    cout << "Enter a string: ";
+    getline(cin, str);
+
+    int letters = 0, spaces = 0, digits = 0, others = 0;
+    for(char ch : str) {
+        if(isalpha(ch)) letters++;
+        else if(isspace(ch)) spaces++;
+        else if(isdigit(ch)) digits++;
+        else others++;
+    }
+
+    cout << "Letters: " << letters << endl;
+    cout << "Spaces: " << spaces << endl;
+    cout << "Digits: " << digits << endl;
+    cout << "Other characters: " << others << endl;
+
+    return 0;
+}
+
+Input: Hello World 123!
+Output:
+Enter a string: Hello World 123!
+Letters: 10
+Spaces: 2
+Digits: 3
+Other characters: 1
+      </textarea>
+    </li>
+
+    <li>13. Program to print ASCII value of a character <br>
+      <span class="answer-link" onclick="toggleAnswer(13)">Answer</span>
+      <textarea id="answer13" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    char ch;
+    cout << "Enter a character: ";
+    cin >> ch;
+    cout << "ASCII value: " << int(ch) << endl;
+    return 0;
+}
+
+Input: A
+Output:
+Enter a character: A
+ASCII value: 65
+      </textarea>
+    </li>
+
+    
+    <li>14. Program to compute n + nn + nnn <br>
+      <span class="answer-link" onclick="toggleAnswer(14)">Answer</span>
+      <textarea id="answer14" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter an integer: ";
+    cin >> n;
+    string s = to_string(n);
+    int nn = stoi(s + s);
+    int nnn = stoi(s + s + s);
+    cout << "Result: " << n + nn + nnn << endl;
+    return 0;
+}
+
+Input: 3
+Output:
+Enter an integer: 3
+Result: 369
+      </textarea>
+    </li>
+
+    
+    <li>15. Program to display system time <br>
+      <span class="answer-link" onclick="toggleAnswer(15)">Answer</span>
+      <textarea id="answer15" readonly>
+#include <iostream>
+#include <ctime>
+using namespace std;
+
+int main() {
+    time_t now = time(0);
+    char* dt = ctime(&now);
+    cout << "Current date and time: " << dt << endl;
+    return 0;
+}
+
+Output:
+Current date and time: Tue Apr 6 12:34:56 2026
+      </textarea>
+    </li>
+
+    <li>16. Program to print odd numbers from 1 to 20 <br>
+      <span class="answer-link" onclick="toggleAnswer(16)">Answer</span>
+      <textarea id="answer16" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Odd numbers from 1 to 20: ";
+    for(int i=1; i<=20; i+=2)
+        cout << i << " ";
+    cout << endl;
+    return 0;
+}
+
+Output:
+Odd numbers from 1 to 20: 1 3 5 7 9 11 13 15 17 19
+      </textarea>
+    </li>
+
+
+    <li>17. Program to print even numbers from 1 to 20 <br>
+      <span class="answer-link" onclick="toggleAnswer(17)">Answer</span>
+      <textarea id="answer17" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Even numbers from 1 to 20: ";
+    for(int i=2; i<=20; i+=2)
+        cout << i << " ";
+    cout << endl;
+    return 0;
+}
+
+Output:
+Even numbers from 1 to 20: 2 4 6 8 10 12 14 16 18 20
+      </textarea>
+    </li>
+
+    <li>18. Program to convert a string to an integer <br>
+      <span class="answer-link" onclick="toggleAnswer(18)">Answer</span>
+      <textarea id="answer18" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str;
+    cout << "Enter a number string: ";
+    cin >> str;
+    int num = stoi(str);
+    cout << "Integer value: " << num << endl;
+    return 0;
+}
+
+Input: 1234
+Output:
+Enter a number string: 1234
+Integer value: 1234
+      </textarea>
+    </li>
+
+    
+    <li>19. Program to convert seconds to hours, minutes and seconds <br>
+      <span class="answer-link" onclick="toggleAnswer(19)">Answer</span>
+      <textarea id="answer19" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int total_sec;
+    cout << "Enter seconds: ";
+    cin >> total_sec;
+    int hours = total_sec / 3600;
+    int minutes = (total_sec % 3600) / 60;
+    int seconds = total_sec % 60;
+    cout << hours << " hours, " << minutes << " minutes, " << seconds << " seconds" << endl;
+    return 0;
+}
+
+Input: 3665
+Output:
+Enter seconds: 3665
+1 hours, 1 minutes, 5 seconds
+      </textarea>
+    </li>
+
+    <li>20. Program to compute sum of first 100 prime numbers <br>
+      <span class="answer-link" onclick="toggleAnswer(20)">Answer</span>
+      <textarea id="answer20" readonly>
+#include <iostream>
+using namespace std;
+
+bool isPrime(int n) {
+    if(n<2) return false;
+    for(int i=2; i*i<=n; i++)
+        if(n % i == 0) return false;
+    return true;
+}
+
+int main() {
+    int sum=0, count=0, n=2;
+    while(count < 100) {
+        if(isPrime(n)) {
+            sum += n;
+            count++;
+        }
+        n++;
+    }
+    cout << "Sum of first 100 primes: " << sum << endl;
+    return 0;
+}
+
+Output:
+Sum of first 100 primes: 24133
+      </textarea>
+    </li>
+    <li>21. Program to compute the square root of a given integer <br>
+      <span class="answer-link" onclick="toggleAnswer(21)">Answer</span>
+      <textarea id="answer21" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter an integer: ";
+    cin >> n;
+    cout << "Square root: " << sqrt(n) << endl;
+    return 0;
+}
+
+Input: 16
+Output:
+Enter an integer: 16
+Square root: 4
+      </textarea>
+    </li>
+
+    <li>22. Program to check if a positive number is a palindrome <br>
+      <span class="answer-link" onclick="toggleAnswer(22)">Answer</span>
+      <textarea id="answer22" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, rev=0, temp;
+    cout << "Enter a positive integer: ";
+    cin >> n;
+    temp = n;
+    while(temp!=0) {
+        rev = rev*10 + temp%10;
+        temp/=10;
+    }
+    if(rev==n)
+        cout << n << " is a palindrome" << endl;
+    else
+        cout << n << " is not a palindrome" << endl;
+    return 0;
+}
+
+Input: 121
+Output:
+Enter a positive integer: 121
+121 is a palindrome
+      </textarea>
+    </li>
+
+    <li>23. Program to add two numbers without arithmetic operators <br>
+      <span class="answer-link" onclick="toggleAnswer(23)">Answer</span>
+      <textarea id="answer23" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+    while(b != 0) {
+        int carry = a & b;
+        a = a ^ b;
+        b = carry << 1;
+    }
+    cout << "Sum: " << a << endl;
+    return 0;
+}
+
+Input: 5 7
+Output:
+Enter two numbers: 5 7
+Sum: 12
+      </textarea>
+    </li>
+
+    <li>24. Program to add all digits of a given positive integer <br>
+      <span class="answer-link" onclick="toggleAnswer(24)">Answer</span>
+      <textarea id="answer24" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, sum=0;
+    cout << "Enter a positive integer: ";
+    cin >> n;
+    while(n!=0) {
+        sum += n%10;
+        n/=10;
+    }
+    cout << "Sum of digits: " << sum << endl;
+    return 0;
+}
+
+Input: 1234
+Output:
+Enter a positive integer: 1234
+Sum of digits: 10
+      </textarea>
+    </li>
+
+    <li>25. Program to find area of a circle <br>
+      <span class="answer-link" onclick="toggleAnswer(25)">Answer</span>
+      <textarea id="answer25" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double r;
+    cout << "Enter radius: ";
+    cin >> r;
+    cout << "Area: " << 3.14159*r*r << endl;
+    return 0;
+}
+
+Input: 5
+Output:
+Enter radius: 5
+Area: 78.5398
+      </textarea>
+    </li>
+
+    <li>26. Program to find area of rectangle <br>
+      <span class="answer-link" onclick="toggleAnswer(26)">Answer</span>
+      <textarea id="answer26" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double l, w;
+    cout << "Enter length and width: ";
+    cin >> l >> w;
+    cout << "Area: " << l*w << endl;
+    return 0;
+}
+
+Input: 5 10
+Output:
+Enter length and width: 5 10
+Area: 50
+      </textarea>
+    </li>
+
+    <li>27. Program to find area of triangle <br>
+      <span class="answer-link" onclick="toggleAnswer(27)">Answer</span>
+      <textarea id="answer27" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double b, h;
+    cout << "Enter base and height: ";
+    cin >> b >> h;
+    cout << "Area: " << 0.5*b*h << endl;
+    return 0;
+}
+
+Input: 5 8
+Output:
+Enter base and height: 5 8
+Area: 20
+      </textarea>
+    </li>
+
+    <li>28. Program to find area of equilateral triangle <br>
+      <span class="answer-link" onclick="toggleAnswer(28)">Answer</span>
+      <textarea id="answer28" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double a;
+    cout << "Enter side: ";
+    cin >> a;
+    cout << "Area: " << (sqrt(3)/4)*a*a << endl;
+    return 0;
+}
+
+Input: 6
+Output:
+Enter side: 6
+Area: 15.5885
+      </textarea>
+    </li>
+
+    <li>29. Program to find area of rhombus <br>
+      <span class="answer-link" onclick="toggleAnswer(29)">Answer</span>
+      <textarea id="answer29" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double d1, d2;
+    cout << "Enter diagonals: ";
+    cin >> d1 >> d2;
+    cout << "Area: " << 0.5*d1*d2 << endl;
+    return 0;
+}
+
+Input: 6 8
+Output:
+Enter diagonals: 6 8
+Area: 24
+      </textarea>
+    </li>
+
+    <li>30. Program to find area of parallelogram <br>
+      <span class="answer-link" onclick="toggleAnswer(30)">Answer</span>
+      <textarea id="answer30" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double b, h;
+    cout << "Enter base and height: ";
+    cin >> b >> h;
+    cout << "Area: " << b*h << endl;
+    return 0;
+}
+
+Input: 5 10
+Output:
+Enter base and height: 5 10
+Area: 50
+      </textarea>
+    </li>
+
+    <li>31. Program to find area of prism <br>
+      <span class="answer-link" onclick="toggleAnswer(31)">Answer</span>
+      <textarea id="answer31" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double base_area, height;
+    cout << "Enter base area and height: ";
+    cin >> base_area >> height;
+    cout << "Volume: " << base_area*height << endl;
+    return 0;
+}
+
+Input: 10 5
+Output:
+Enter base area and height: 10 5
+Volume: 50
+      </textarea>
+    </li>
+
+    <li>32. Program to find volume of sphere <br>
+      <span class="answer-link" onclick="toggleAnswer(32)">Answer</span>
+      <textarea id="answer32" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double r;
+    cout << "Enter radius: ";
+    cin >> r;
+    cout << "Volume: " << (4.0/3)*3.14159*r*r*r << endl;
+    return 0;
+}
+
+Input: 3
+Output:
+Enter radius: 3
+Volume: 113.097
+      </textarea>
+    </li>
+
+    <li>33. Program to find volume of cylinder <br>
+      <span class="answer-link" onclick="toggleAnswer(33)">Answer</span>
+      <textarea id="answer33" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double r, h;
+    cout << "Enter radius and height: ";
+    cin >> r >> h;
+    cout << "Volume: " << 3.14159*r*r*h << endl;
+    return 0;
+}
+
+Input: 3 5
+Output:
+Enter radius and height: 3 5
+Volume: 141.372
+      </textarea>
+    </li>
+
+    <li>34. Program to find volume of cuboid <br>
+      <span class="answer-link" onclick="toggleAnswer(34)">Answer</span>
+      <textarea id="answer34" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double l, w, h;
+    cout << "Enter length, width and height: ";
+    cin >> l >> w >> h;
+    cout << "Volume: " << l*w*h << endl;
+    return 0;
+}
+
+Input: 2 3 4
+Output:
+Enter length, width and height: 2 3 4
+Volume: 24
+      </textarea>
+    </li>
+
+    <li>35. Program to find volume of cone <br>
+      <span class="answer-link" onclick="toggleAnswer(35)">Answer</span>
+      <textarea id="answer35" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double r, h;
+    cout << "Enter radius and height: ";
+    cin >> r >> h;
+    cout << "Volume: " << (1.0/3)*3.14159*r*r*h << endl;
+    return 0;
+}
+
+Input: 3 6
+Output:
+Enter radius and height: 3 6
+Volume: 56.5487
+      </textarea>
+    </li>
+
+    <li>36. Program to find surface area of cuboid <br>
+      <span class="answer-link" onclick="toggleAnswer(36)">Answer</span>
+      <textarea id="answer36" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double l, w, h;
+    cout << "Enter length, width and height: ";
+    cin >> l >> w >> h;
+    cout << "Surface area: " << 2*(l*w + l*h + w*h) << endl;
+    return 0;
+}
+
+Input: 2 3 4
+Output:
+Enter length, width and height: 2 3 4
+Surface area: 52
+      </textarea>
+    </li>
+
+    <li>37. Program to find surface area of cylinder <br>
+      <span class="answer-link" onclick="toggleAnswer(37)">Answer</span>
+      <textarea id="answer37" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double r, h;
+    cout << "Enter radius and height: ";
+    cin >> r >> h;
+    cout << "Surface area: " << 2*3.14159*r*(r+h) << endl;
+    return 0;
+}
+
+Input: 3 5
+Output:
+Enter radius and height: 3 5
+Surface area: 150.796
+      </textarea>
+    </li>
+
+    <li>38. Program to find surface area of cube <br>
+      <span class="answer-link" onclick="toggleAnswer(38)">Answer</span>
+      <textarea id="answer38" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double a;
+    cout << "Enter side: ";
+    cin >> a;
+    cout << "Surface area: " << 6*a*a << endl;
+    return 0;
+}
+
+Input: 4
+Output:
+Enter side: 4
+Surface area: 96
+      </textarea>
+    </li>
+
+    <li>39. Program to calculate average marks <br>
+      <span class="answer-link" onclick="toggleAnswer(39)">Answer</span>
+      <textarea id="answer39" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int marks[5], sum=0;
+    cout << "Enter marks of 5 subjects: ";
+    for(int i=0; i<5; i++) {
+        cin >> marks[i];
+        sum += marks[i];
+    }
+    cout << "Average marks: " << sum/5.0 << endl;
+    return 0;
+}
+
+Input: 80 90 70 60 100
+Output:
+Enter marks of 5 subjects: 80 90 70 60 100
+Average marks: 80
+      </textarea>
+    </li>
+
+    <li>40. Program to check vowel or consonant <br>
+      <span class="answer-link" onclick="toggleAnswer(40)">Answer</span>
+      <textarea id="answer40" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    char ch;
+    cout << "Enter a character: ";
+    cin >> ch;
+    ch = tolower(ch);
+    if(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u')
+        cout << ch << " is a vowel" << endl;
+    else
+        cout << ch << " is a consonant" << endl;
+    return 0;
+}
+
+Input: e
+Output:
+Enter a character: e
+e is a vowel
+      </textarea>
+    </li>
+<li>41. Program to sum of N numbers <br>
+  <span class="answer-link" onclick="toggleAnswer(41)">Answer</span>
+  <textarea id="answer41" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, sum=0;
+    cout << "Enter N: ";
+    cin >> n;
+    for(int i=1;i<=n;i++)
+        sum += i;
+    cout << "Sum: " << sum << endl;
+    return 0;
+}
+
+Input: 5
+Output:
+Enter N: 5
+Sum: 15
+  </textarea>
+</li>
+
+<li>42. Program to find factorial of any number <br>
+  <span class="answer-link" onclick="toggleAnswer(42)">Answer</span>
+  <textarea id="answer42" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, fact=1;
+    cout << "Enter number: ";
+    cin >> n;
+    for(int i=1;i<=n;i++)
+        fact *= i;
+    cout << "Factorial: " << fact << endl;
+    return 0;
+}
+
+Input: 5
+Output:
+Enter number: 5
+Factorial: 120
+  </textarea>
+</li>
+
+<li>43. Program to calculate electricity bill <br>
+  <span class="answer-link" onclick="toggleAnswer(43)">Answer</span>
+  <textarea id="answer43" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double units, bill;
+    cout << "Enter units consumed: ";
+    cin >> units;
+    if(units <= 100)
+        bill = units*5;
+    else if(units <= 200)
+        bill = 100*5 + (units-100)*7;
+    else
+        bill = 100*5 + 100*7 + (units-200)*10;
+    cout << "Electricity bill: " << bill << endl;
+    return 0;
+}
+
+Input: 250
+Output:
+Enter units consumed: 250
+Electricity bill: 2150
+  </textarea>
+</li>
+
+<li>44. Program to calculate CGPA percentage <br>
+  <span class="answer-link" onclick="toggleAnswer(44)">Answer</span>
+  <textarea id="answer44" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double cgpa;
+    cout << "Enter CGPA: ";
+    cin >> cgpa;
+    cout << "Percentage: " << cgpa*9.5 << "%" << endl;
+    return 0;
+}
+
+Input: 8
+Output:
+Enter CGPA: 8
+Percentage: 76%
+  </textarea>
+</li>
+
+<li>45. Program to calculate compound interest <br>
+  <span class="answer-link" onclick="toggleAnswer(45)">Answer</span>
+  <textarea id="answer45" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double P, R, T;
+    cout << "Enter principal, rate(%), time(years): ";
+    cin >> P >> R >> T;
+    double CI = P*pow(1+R/100, T);
+    cout << "Compound Interest: " << CI << endl;
+    return 0;
+}
+
+Input: 1000 5 2
+Output:
+Enter principal, rate(%), time(years): 1000 5 2
+Compound Interest: 1102.5
+  </textarea>
+</li>
+
+<li>46. Program to calculate batting average <br>
+  <span class="answer-link" onclick="toggleAnswer(46)">Answer</span>
+  <textarea id="answer46" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int runs, innings, notOut;
+    cout << "Enter total runs, innings, not out: ";
+    cin >> runs >> innings >> notOut;
+    double avg = runs / double(innings-notOut);
+    cout << "Batting average: " << avg << endl;
+    return 0;
+}
+
+Input: 500 10 2
+Output:
+Enter total runs, innings, not out: 500 10 2
+Batting average: 62.5
+  </textarea>
+</li>
+
+<li>47. Program to calculate commission percentage <br>
+  <span class="answer-link" onclick="toggleAnswer(47)">Answer</span>
+  <textarea id="answer47" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double sale, commissionRate;
+    cout << "Enter sale amount and commission rate(%): ";
+    cin >> sale >> commissionRate;
+    cout << "Commission: " << (sale*commissionRate/100) << endl;
+    return 0;
+}
+
+Input: 5000 10
+Output:
+Enter sale amount and commission rate(%): 5000 10
+Commission: 500
+  </textarea>
+</li>
+
+<li>48. Program to find distance between two points <br>
+  <span class="answer-link" onclick="toggleAnswer(48)">Answer</span>
+  <textarea id="answer48" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double x1, y1, x2, y2;
+    cout << "Enter x1 y1 x2 y2: ";
+    cin >> x1 >> y1 >> x2 >> y2;
+    double distance = sqrt(pow(x2-x1,2) + pow(y2-y1,2));
+    cout << "Distance: " << distance << endl;
+    return 0;
+}
+
+Input: 0 0 3 4
+Output:
+Enter x1 y1 x2 y2: 0 0 3 4
+Distance: 5
+  </textarea>
+</li>
+
+<li>49. Program to calculate power of number <br>
+  <span class="answer-link" onclick="toggleAnswer(49)">Answer</span>
+  <textarea id="answer49" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double base, exponent;
+    cout << "Enter base and exponent: ";
+    cin >> base >> exponent;
+    cout << "Result: " << pow(base, exponent) << endl;
+    return 0;
+}
+
+Input: 2 3
+Output:
+Enter base and exponent: 2 3
+Result: 8
+  </textarea>
+</li>
+
+<li>50. Program to take three numbers from user and print greatest <br>
+  <span class="answer-link" onclick="toggleAnswer(50)">Answer</span>
+  <textarea id="answer50" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b, c;
+    cout << "Enter three numbers: ";
+    cin >> a >> b >> c;
+    int greatest = max(a, max(b, c));
+    cout << "Greatest number: " << greatest << endl;
+    return 0;
+}
+
+Input: 5 8 3
+Output:
+Enter three numbers: 5 8 3
+Greatest number: 8
+  </textarea>
+</li>
+
+<li>51. Program to find number of days in a month <br>
+  <span class="answer-link" onclick="toggleAnswer(51)">Answer</span>
+  <textarea id="answer51" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int month;
+    cout << "Enter month number (1-12): ";
+    cin >> month;
+    if(month==2)
+        cout << "28 or 29 days" << endl;
+    else if(month==4||month==6||month==9||month==11)
+        cout << "30 days" << endl;
+    else
+        cout << "31 days" << endl;
+    return 0;
+}
+
+Input: 2
+Output:
+Enter month number (1-12): 2
+28 or 29 days
+  </textarea>
+</li>
+
+<li>52. Program to test a number is positive or negative <br>
+  <span class="answer-link" onclick="toggleAnswer(52)">Answer</span>
+  <textarea id="answer52" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter a number: ";
+    cin >> n;
+    if(n>0)
+        cout << "Positive" << endl;
+    else if(n<0)
+        cout << "Negative" << endl;
+    else
+        cout << "Zero" << endl;
+    return 0;
+}
+
+Input: -7
+Output:
+Enter a number: -7
+Negative
+  </textarea>
+</li>
+
+<li>53. Program to accept number of week's day (1-7) and print name <br>
+  <span class="answer-link" onclick="toggleAnswer(53)">Answer</span>
+  <textarea id="answer53" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int day;
+    cout << "Enter day number (1-7): ";
+    cin >> day;
+    switch(day){
+        case 1: cout << "Sunday"; break;
+        case 2: cout << "Monday"; break;
+        case 3: cout << "Tuesday"; break;
+        case 4: cout << "Wednesday"; break;
+        case 5: cout << "Thursday"; break;
+        case 6: cout << "Friday"; break;
+        case 7: cout << "Saturday"; break;
+        default: cout << "Invalid day"; 
+    }
+    cout << endl;
+    return 0;
+}
+
+Input: 4
+Output:
+Enter day number (1-7): 4
+Wednesday
+  </textarea>
+</li>
+
+<li>54. Program to check if year is leap year <br>
+  <span class="answer-link" onclick="toggleAnswer(54)">Answer</span>
+  <textarea id="answer54" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int year;
+    cout << "Enter year: ";
+    cin >> year;
+    if((year%4==0 && year%100!=0) || year%400==0)
+        cout << year << " is a leap year" << endl;
+    else
+        cout << year << " is not a leap year" << endl;
+    return 0;
+}
+
+Input: 2024
+Output:
+Enter year: 2024
+2024 is a leap year
+  </textarea>
+</li>
+
+<li>55. Program to input 5 numbers and find sum and average <br>
+  <span class="answer-link" onclick="toggleAnswer(55)">Answer</span>
+  <textarea id="answer55" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n[5], sum=0;
+    cout << "Enter 5 numbers: ";
+    for(int i=0;i<5;i++){
+        cin >> n[i];
+        sum += n[i];
+    }
+    cout << "Sum: " << sum << ", Average: " << sum/5.0 << endl;
+    return 0;
+}
+
+Input: 5 10 15 20 25
+Output:
+Enter 5 numbers: 5 10 15 20 25
+Sum: 75, Average: 15
+  </textarea>
+</li>
+
+<li>56. Program to display first 5 natural numbers <br>
+  <span class="answer-link" onclick="toggleAnswer(56)">Answer</span>
+  <textarea id="answer56" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    for(int i=1;i<=5;i++)
+        cout << i << " ";
+    cout << endl;
+    return 0;
+}
+
+Output:
+1 2 3 4 5
+  </textarea>
+</li>
+
+<li>57. Program to check vowel or consonant <br>
+  <span class="answer-link" onclick="toggleAnswer(57)">Answer</span>
+  <textarea id="answer57" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    char ch;
+    cout << "Enter character: ";
+    cin >> ch;
+    ch = tolower(ch);
+    if(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u')
+        cout << ch << " is a vowel" << endl;
+    else
+        cout << ch << " is a consonant" << endl;
+    return 0;
+}
+
+Input: f
+Output:
+Enter character: f
+f is a consonant
+  </textarea>
+</li>
+
+<li>58. Program to display cube of number up to given integer <br>
+  <span class="answer-link" onclick="toggleAnswer(58)">Answer</span>
+  <textarea id="answer58" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter integer: ";
+    cin >> n;
+    for(int i=1;i<=n;i++)
+        cout << "Cube of " << i << ": " << i*i*i << endl;
+    return 0;
+}
+
+Input: 3
+Output:
+Enter integer: 3
+Cube of 1: 1
+Cube of 2: 8
+Cube of 3: 27
+  </textarea>
+</li>
+
+<li>59. Program to display n terms of odd natural numbers and sum <br>
+  <span class="answer-link" onclick="toggleAnswer(59)">Answer</span>
+  <textarea id="answer59" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, sum=0;
+    cout << "Enter n: ";
+    cin >> n;
+    for(int i=1,count=0;count<n;i+=2,count++){
+        cout << i << " ";
+        sum += i;
+    }
+    cout << "\nSum: " << sum << endl;
+    return 0;
+}
+
+Input: 5
+Output:
+Enter n: 5
+1 3 5 7 9 
+Sum: 25
+  </textarea>
+</li>
+
+<li>60. Program to display multiplication table of a given integer <br>
+  <span class="answer-link" onclick="toggleAnswer(60)">Answer</span>
+  <textarea id="answer60" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter number: ";
+    cin >> n;
+    for(int i=1;i<=10;i++)
+        cout << n << " x " << i << " = " << n*i << endl;
+    return 0;
+}
+
+Input: 5
+Output:
+Enter number: 5
+5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25
+5 x 6 = 30
+5 x 7 = 35
+5 x 8 = 40
+5 x 9 = 45
+5 x 10 = 50
+  </textarea>
+</li>
+<li>61. Program to check whether integer is negative, zero, or positive <br>
+  <span class="answer-link" onclick="toggleAnswer(61)">Answer</span>
+  <textarea id="answer61" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter an integer: ";
+    cin >> n;
+    if(n > 0)
+        cout << "Positive" << endl;
+    else if(n < 0)
+        cout << "Negative" << endl;
+    else
+        cout << "Zero" << endl;
+    return 0;
+}
+
+Input: 0
+Output:
+Enter an integer: 0
+Zero
+  </textarea>
+</li>
+
+<li>62. Program to count number of digits in a positive integer <br>
+  <span class="answer-link" onclick="toggleAnswer(62)">Answer</span>
+  <textarea id="answer62" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, count=0;
+    cout << "Enter a positive integer: ";
+    cin >> n;
+    while(n > 0) {
+        n /= 10;
+        count++;
+    }
+    cout << "Number of digits: " << count << endl;
+    return 0;
+}
+
+Input: 12345
+Output:
+Enter a positive integer: 12345
+Number of digits: 5
+  </textarea>
+</li>
+
+<li>63. Program to check if three numbers are equal <br>
+  <span class="answer-link" onclick="toggleAnswer(63)">Answer</span>
+  <textarea id="answer63" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a,b,c;
+    cout << "Enter three numbers: ";
+    cin >> a >> b >> c;
+    if(a==b && b==c)
+        cout << "All numbers are equal" << endl;
+    else
+        cout << "Numbers are not equal" << endl;
+    return 0;
+}
+
+Input: 5 5 5
+Output:
+Enter three numbers: 5 5 5
+All numbers are equal
+  </textarea>
+</li>
+
+<li>64. Program to check if numbers are in increasing or decreasing order <br>
+  <span class="answer-link" onclick="toggleAnswer(64)">Answer</span>
+  <textarea id="answer64" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a,b,c;
+    cout << "Enter three numbers: ";
+    cin >> a >> b >> c;
+    if(a<b && b<c)
+        cout << "Increasing order" << endl;
+    else if(a>b && b>c)
+        cout << "Decreasing order" << endl;
+    else
+        cout << "Neither increasing nor decreasing" << endl;
+    return 0;
+}
+
+Input: 2 5 8
+Output:
+Enter three numbers: 2 5 8
+Increasing order
+  </textarea>
+</li>
+
+<li>65. Program to determine student’s grade <br>
+  <span class="answer-link" onclick="toggleAnswer(65)">Answer</span>
+  <textarea id="answer65" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int marks;
+    cout << "Enter marks: ";
+    cin >> marks;
+    if(marks >=81 && marks <=100)
+        cout << "Grade: A" << endl;
+    else if(marks >=61 && marks <=80)
+        cout << "Grade: B" << endl;
+    else if(marks >=41 && marks <=60)
+        cout << "Grade: C" << endl;
+    else
+        cout << "Grade: D" << endl;
+    return 0;
+}
+
+Input: 75
+Output:
+Enter marks: 75
+Grade: B
+  </textarea>
+</li>
+
+<li>66. Program to create a simple calculator <br>
+  <span class="answer-link" onclick="toggleAnswer(66)">Answer</span>
+  <textarea id="answer66" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    int choice;
+    double a,b;
+    do {
+        cout << "1.ADD 2.SUB 3.MUL 4.DIV 5.EXP 6.PERC 7.EXIT\nEnter choice: ";
+        cin >> choice;
+        if(choice==7) break;
+        cout << "Enter two numbers: ";
+        cin >> a >> b;
+        switch(choice){
+            case 1: cout << "Sum: " << a+b << endl; break;
+            case 2: cout << "Subtraction: " << a-b << endl; break;
+            case 3: cout << "Multiplication: " << a*b << endl; break;
+            case 4: cout << "Division: " << a/b << endl; break;
+            case 5: cout << "Exponential: " << pow(a,b) << endl; break;
+            case 6: cout << "Percentage: " << (a*b)/100 << endl; break;
+            default: cout << "Invalid choice\n";
+        }
+    } while(choice!=7);
+    return 0;
+}
+
+Input: 1, 10 20
+Output:
+Enter choice: 1
+Enter two numbers: 10 20
+Sum: 30
+  </textarea>
+</li>
+
+<li>67. Program to concatenate two strings <br>
+  <span class="answer-link" onclick="toggleAnswer(67)">Answer</span>
+  <textarea id="answer67" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s1,s2;
+    cout << "Enter first string: ";
+    cin >> s1;
+    cout << "Enter second string: ";
+    cin >> s2;
+    cout << "Concatenated string: " << s1+s2 << endl;
+    return 0;
+}
+
+Input: hello world
+Output:
+Enter first string: hello
+Enter second string: world
+Concatenated string: helloworld
+  </textarea>
+</li>
+
+<li>68. Program to convert all characters in string to lowercase <br>
+  <span class="answer-link" onclick="toggleAnswer(68)">Answer</span>
+  <textarea id="answer68" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cout << "Enter string: ";
+    cin >> s;
+    for(char &c: s)
+        c = tolower(c);
+    cout << "Lowercase: " << s << endl;
+    return 0;
+}
+
+Input: HELLO
+Output:
+Enter string: HELLO
+Lowercase: hello
+  </textarea>
+</li>
+
+<li>69. Program to convert all characters in string to uppercase <br>
+  <span class="answer-link" onclick="toggleAnswer(69)">Answer</span>
+  <textarea id="answer69" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cout << "Enter string: ";
+    cin >> s;
+    for(char &c: s)
+        c = toupper(c);
+    cout << "Uppercase: " << s << endl;
+    return 0;
+}
+
+Input: hello
+Output:
+Enter string: hello
+Uppercase: HELLO
+  </textarea>
+</li>
+
+<li>70. Program to trim a string (remove whitespaces) <br>
+  <span class="answer-link" onclick="toggleAnswer(70)">Answer</span>
+  <textarea id="answer70" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cout << "Enter string: ";
+    getline(cin,s);
+    string result="";
+    for(char c: s)
+        if(c!=' ') result += c;
+    cout << "Trimmed string: " << result << endl;
+    return 0;
+}
+
+Input: h e l l o
+Output:
+Enter string: h e l l o
+Trimmed string: hello
+  </textarea>
+</li>
+
+<li>71. Program to get substring between two positions <br>
+  <span class="answer-link" onclick="toggleAnswer(71)">Answer</span>
+  <textarea id="answer71" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    int start,len;
+    cout << "Enter string: ";
+    cin >> s;
+    cout << "Enter start index and length: ";
+    cin >> start >> len;
+    cout << "Substring: " << s.substr(start,len) << endl;
+    return 0;
+}
+
+Input: programming 3 4
+Output:
+Enter string: programming
+Enter start index and length: 3 4
+Substring: gram
+  </textarea>
+</li>
+
+<li>72. Program to replace all 'd' with 'f' <br>
+  <span class="answer-link" onclick="toggleAnswer(72)">Answer</span>
+  <textarea id="answer72" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cout << "Enter string: ";
+    cin >> s;
+    for(char &c: s)
+        if(c=='d') c='f';
+    cout << "Result: " << s << endl;
+    return 0;
+}
+
+Input: dandelion
+Output:
+Enter string: dandelion
+Result: fanfelion
+  </textarea>
+</li>
+
+<li>73. Program to get length of a string <br>
+  <span class="answer-link" onclick="toggleAnswer(73)">Answer</span>
+  <textarea id="answer73" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cout << "Enter string: ";
+    cin >> s;
+    cout << "Length: " << s.length() << endl;
+    return 0;
+}
+
+Input: hello
+Output:
+Enter string: hello
+Length: 5
+  </textarea>
+</li>
+
+<li>74. Program to print current date and time in specified format <br>
+  <span class="answer-link" onclick="toggleAnswer(74)">Answer</span>
+  <textarea id="answer74" readonly>
+#include <iostream>
+#include <ctime>
+using namespace std;
+
+int main() {
+    time_t now = time(0);
+    char* dt = ctime(&now);
+    cout << "Current date and time: " << dt;
+    return 0;
+}
+
+Output:
+Current date and time: Mon Apr 6 12:34:56 2026
+  </textarea>
+</li>
+
+<li>75. Program to get character at given index within a string <br>
+  <span class="answer-link" onclick="toggleAnswer(75)">Answer</span>
+  <textarea id="answer75" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    int idx;
+    cout << "Enter string: ";
+    cin >> s;
+    cout << "Enter index: ";
+    cin >> idx;
+    if(idx>=0 && idx<s.length())
+        cout << "Character at index " << idx << ": " << s[idx] << endl;
+    else
+        cout << "Invalid index" << endl;
+    return 0;
+}
+
+Input: hello 1
+Output:
+Enter string: hello
+Enter index: 1
+Character at index 1: e
+  </textarea>
+</li>
+
+<li>76. Program to remove a particular character from a string <br>
+  <span class="answer-link" onclick="toggleAnswer(76)">Answer</span>
+  <textarea id="answer76" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    char ch;
+    cout << "Enter string: ";
+    cin >> s;
+    cout << "Enter character to remove: ";
+    cin >> ch;
+    string result="";
+    for(char c: s)
+        if(c!=ch) result += c;
+    cout << "Result: " << result << endl;
+    return 0;
+}
+
+Input: apple p
+Output:
+Enter string: apple
+Enter character to remove: p
+Result: ale
+  </textarea>
+</li>
+
+<li>77. Program to reverse a string <br>
+  <span class="answer-link" onclick="toggleAnswer(77)">Answer</span>
+  <textarea id="answer77" readonly>
+#include <iostream>
+#include <string>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    string s;
+    cout << "Enter string: ";
+    cin >> s;
+    reverse(s.begin(), s.end());
+    cout << "Reversed string: " << s << endl;
+    return 0;
+}
+
+Input: hello
+Output:
+Enter string: hello
+Reversed string: olleh
+  </textarea>
+</li>
+
+<li>78. Program to remove HTML tags from a string <br>
+  <span class="answer-link" onclick="toggleAnswer(78)">Answer</span>
+  <textarea id="answer78" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s, result="";
+    cout << "Enter string with HTML tags: ";
+    getline(cin,s);
+    bool inside=false;
+    for(char c: s){
+        if(c=='<') inside=true;
+        else if(c=='>') inside=false;
+        else if(!inside) result += c;
+    }
+    cout << "Without HTML tags: " << result << endl;
+    return 0;
+}
+
+Input: <b>Hello</b>
+Output:
+Enter string with HTML tags: <b>Hello</b>
+Without HTML tags: Hello
+  </textarea>
+</li>
+
+<li>79. Program to count total number of lines from a string <br>
+  <span class="answer-link" onclick="toggleAnswer(79)">Answer</span>
+  <textarea id="answer79" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    int lines=0;
+    cout << "Enter text (end with #): ";
+    while(getline(cin,s) && s!="#") lines++;
+    cout << "Total lines: " << lines << endl;
+    return 0;
+}
+
+Input:
+Hello
+World
+#
+Output:
+Enter text (end with #): 
+Total lines: 2
+  </textarea>
+</li>
+
+<li>80. Program to accept marks of student and find total and percentage <br>
+  <span class="answer-link" onclick="toggleAnswer(80)">Answer</span>
+  <textarea id="answer80" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int marks[5], total=0;
+    cout << "Enter marks of 5 subjects: ";
+    for(int i=0;i<5;i++){
+        cin >> marks[i];
+        total += marks[i];
+    }
+    double perc = total/5.0;
+    cout << "Total marks: " << total << ", Percentage: " << perc << "%" << endl;
+    return 0;
+}
+
+Input: 80 70 90 60 75
+Output:
+Enter marks of 5 subjects: 80 70 90 60 75
+Total marks: 375, Percentage: 75%
+  </textarea>
+</li>
+<!-- Program 81 -->
+<li>81. Program to print numbers from 1 to 10 using loop <br>
+  <span class="answer-link" onclick="toggleAnswer(81)">Answer</span>
+  <textarea id="answer81" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    for(int i=1;i<=10;i++)
+        cout << i << " ";
+    cout << endl;
+    return 0;
+}
+
+Output:
+1 2 3 4 5 6 7 8 9 10
+  </textarea>
+</li>
+
+<!-- Program 82 -->
+<li>82. Program to calculate sum of first 10 natural numbers using loop <br>
+  <span class="answer-link" onclick="toggleAnswer(82)">Answer</span>
+  <textarea id="answer82" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int sum=0;
+    for(int i=1;i<=10;i++) sum += i;
+    cout << "Sum: " << sum << endl;
+    return 0;
+}
+
+Output:
+Sum: 55
+  </textarea>
+</li>
+
+<!-- Program 83 -->
+<li>83. Program to print multiplication table of given number <br>
+  <span class="answer-link" onclick="toggleAnswer(83)">Answer</span>
+  <textarea id="answer83" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter number: ";
+    cin >> n;
+    for(int i=1;i<=10;i++)
+        cout << n << " x " << i << " = " << n*i << endl;
+    return 0;
+}
+
+Input: 5
+Output:
+Enter number: 5
+5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25
+5 x 6 = 30
+5 x 7 = 35
+5 x 8 = 40
+5 x 9 = 45
+5 x 10 = 50
+  </textarea>
+</li>
+
+<!-- Program 84 -->
+<li>84. Program to find factorial of number <br>
+  <span class="answer-link" onclick="toggleAnswer(84)">Answer</span>
+  <textarea id="answer84" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    unsigned long long fact=1;
+    cout << "Enter number: ";
+    cin >> n;
+    for(int i=1;i<=n;i++) fact *= i;
+    cout << "Factorial: " << fact << endl;
+    return 0;
+}
+
+Input: 5
+Output:
+Enter number: 5
+Factorial: 120
+  </textarea>
+</li>
+
+<!-- Program 85 -->
+<li>85. Program to reverse an integer <br>
+  <span class="answer-link" onclick="toggleAnswer(85)">Answer</span>
+  <textarea id="answer85" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n, rev=0;
+    cout << "Enter integer: ";
+    cin >> n;
+    while(n!=0){
+        rev = rev*10 + n%10;
+        n /= 10;
+    }
+    cout << "Reversed: " << rev << endl;
+    return 0;
+}
+
+Input: 12345
+Output:
+Enter integer: 12345
+Reversed: 54321
+  </textarea>
+</li>
+
+<!-- Program 86 -->
+<li>86. Program to sum even and odd integers from a set <br>
+  <span class="answer-link" onclick="toggleAnswer(86)">Answer</span>
+  <textarea id="answer86" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n,sumEven=0,sumOdd=0;
+    char choice='y';
+    while(choice=='y'){
+        cout << "Enter integer: ";
+        cin >> n;
+        if(n%2==0) sumEven+=n;
+        else sumOdd+=n;
+        cout << "Continue (y/n)? ";
+        cin >> choice;
+    }
+    cout << "Sum of even: " << sumEven << ", Sum of odd: " << sumOdd << endl;
+    return 0;
+}
+
+Input: 1 2 3 4 (n)  
+Output:
+Sum of even: 6, Sum of odd: 4
+  </textarea>
+</li>
+
+<!-- Program 87 -->
+<li>87. Program to check whether number is prime <br>
+  <span class="answer-link" onclick="toggleAnswer(87)">Answer</span>
+  <textarea id="answer87" readonly>
+#include <iostream>
+using namespace std;
+
+bool isPrime(int n){
+    if(n<2) return false;
+    for(int i=2;i*i<=n;i++)
+        if(n%i==0) return false;
+    return true;
+}
+
+int main() {
+    int n;
+    cout << "Enter number: ";
+    cin >> n;
+    if(isPrime(n)) cout << "Prime" << endl;
+    else cout << "Not prime" << endl;
+    return 0;
+}
+
+Input: 13
+Output:
+Enter number: 13
+Prime
+  </textarea>
+</li>
+
+<!-- Program 88 -->
+<li>88. Program to calculate HCF of two numbers using loop <br>
+  <span class="answer-link" onclick="toggleAnswer(88)">Answer</span>
+  <textarea id="answer88" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a,b,hcf;
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+    for(int i=1;i<=a && i<=b;i++){
+        if(a%i==0 && b%i==0) hcf=i;
+    }
+    cout << "HCF: " << hcf << endl;
+    return 0;
+}
+
+Input: 12 18
+Output:
+Enter two numbers: 12 18
+HCF: 6
+  </textarea>
+</li>
+
+<!-- Program 89 -->
+<li>89. Program to count positive, negative, zeros till user wants <br>
+  <span class="answer-link" onclick="toggleAnswer(89)">Answer</span>
+  <textarea id="answer89" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n,pos=0,neg=0,zero=0;
+    char choice='y';
+    while(choice=='y'){
+        cout << "Enter number: ";
+        cin >> n;
+        if(n>0) pos++;
+        else if(n<0) neg++;
+        else zero++;
+        cout << "Continue (y/n)? ";
+        cin >> choice;
+    }
+    cout << "Positive: " << pos << ", Negative: " << neg << ", Zeros: " << zero << endl;
+    return 0;
+}
+
+Input: 2 -1 0 3 (n)  
+Output:
+Positive: 2, Negative: 1, Zeros: 1
+  </textarea>
+</li>
+
+<!-- Program 90 -->
+<li>90. Program to find largest and smallest numbers till user wants <br>
+  <span class="answer-link" onclick="toggleAnswer(90)">Answer</span>
+  <textarea id="answer90" readonly>
+#include <iostream>
+#include <limits>
+using namespace std;
+
+int main() {
+    int n,maxN=INT_MIN,minN=INT_MAX;
+    char choice='y';
+    while(choice=='y'){
+        cout << "Enter number: ";
+        cin >> n;
+        if(n>maxN) maxN=n;
+        if(n<minN) minN=n;
+        cout << "Continue (y/n)? ";
+        cin >> choice;
+    }
+    cout << "Largest: " << maxN << ", Smallest: " << minN << endl;
+    return 0;
+}
+
+Input: 5 8 2 7 (n)  
+Output:
+Largest: 8, Smallest: 2
+  </textarea>
+</li>
+
+<!-- Program 91 -->
+<li>91. Program to print Armstrong numbers between 1 to 600 <br>
+  <span class="answer-link" onclick="toggleAnswer(91)">Answer</span>
+  <textarea id="answer91" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+bool isArmstrong(int n){
+    int sum=0,temp=n;
+    while(temp>0){
+        int d=temp%10;
+        sum += pow(d,3);
+        temp/=10;
+    }
+    return sum==n;
+}
+
+int main() {
+    cout << "Armstrong numbers between 1 and 600:\n";
+    for(int i=1;i<=600;i++)
+        if(isArmstrong(i)) cout << i << " ";
+    cout << endl;
+    return 0;
+}
+
+Output:
+1 2 3 4 5 6 7 8 9 153 370 371 407
+  </textarea>
+</li>
+
+<!-- Program 92 -->
+<li>92. Program to count total number of notes in entered amount <br>
+  <span class="answer-link" onclick="toggleAnswer(92)">Answer</span>
+  <textarea id="answer92" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int amount;
+    cout << "Enter amount: ";
+    cin >> amount;
+    int notes[]={1000,500,100,50,20,10,5,2,1};
+    cout << "Notes count:\n";
+    for(int i=0;i<9;i++){
+        int cnt = amount/notes[i];
+        amount %= notes[i];
+        cout << notes[i] << ": " << cnt << endl;
+    }
+    return 0;
+}
+
+Input: 2867
+Output:
+Enter amount: 2867
+1000: 2
+500: 1
+100: 3
+50: 1
+20: 0
+10: 1
+5: 1
+2: 1
+1: 0
+  </textarea>
+</li>
+
+<!-- Program 93 -->
+<li>93. Program to print Fibonacci series of n terms <br>
+  <span class="answer-link" onclick="toggleAnswer(93)">Answer</span>
+  <textarea id="answer93" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter n: ";
+    cin >> n;
+    int a=0,b=1;
+    cout << a << " " << b << " ";
+    for(int i=3;i<=n;i++){
+        int c=a+b;
+        cout << c << " ";
+        a=b; b=c;
+    }
+    cout << endl;
+    return 0;
+}
+
+Input: 7
+Output:
+Enter n: 7
+0 1 1 2 3 5 8
+  </textarea>
+</li>
+
+<!-- Program 94 -->
+<li>94. Program to calculate sum of series where n is input <br>
+  <span class="answer-link" onclick="toggleAnswer(94)">Answer</span>
+  <textarea id="answer94" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter n: ";
+    cin >> n;
+    double sum=0.0;
+    for(int i=1;i<=n;i++)
+        sum += 1.0/i;
+    cout << "Sum: " << sum << endl;
+    return 0;
+}
+
+Input: 5
+Output:
+Enter n: 5
+Sum: 2.28333
+  </textarea>
+</li>
+
+<!-- Program 95 -->
+<li>95. Method to compute average of three numbers <br>
+  <span class="answer-link" onclick="toggleAnswer(95)">Answer</span>
+  <textarea id="answer95" readonly>
+#include <iostream>
+using namespace std;
+
+double average(int a,int b,int c){
+    return (a+b+c)/3.0;
+}
+
+int main() {
+    cout << "Average of 5,10,15: " << average(5,10,15) << endl;
+    return 0;
+}
+
+Output:
+Average of 5,10,15: 10
+  </textarea>
+</li>
+
+<!-- Program 96 -->
+<li>96. Method to find smallest number among three numbers <br>
+  <span class="answer-link" onclick="toggleAnswer(96)">Answer</span>
+  <textarea id="answer96" readonly>
+#include <iostream>
+using namespace std;
+
+int smallest(int a,int b,int c){
+    return min(a,min(b,c));
+}
+
+int main() {
+    cout << "Smallest of 7,3,9: " << smallest(7,3,9) << endl;
+    return 0;
+}
+
+Output:
+Smallest of 7,3,9: 3
+  </textarea>
+</li>
+
+<!-- Program 97 -->
+<li>97. Method to check leap year <br>
+  <span class="answer-link" onclick="toggleAnswer(97)">Answer</span>
+  <textarea id="answer97" readonly>
+#include <iostream>
+using namespace std;
+
+bool isLeap(int year){
+    return (year%4==0 && (year%100!=0 || year%400==0));
+}
+
+int main() {
+    int year;
+    cout << "Enter year: ";
+    cin >> year;
+    if(isLeap(year)) cout << year << " is a leap year" << endl;
+    else cout << year << " is not a leap year" << endl;
+    return 0;
+}
+
+Input: 2024
+Output:
+Enter year: 2024
+2024 is a leap year
+  </textarea>
+</li>
+
+<!-- Program 98 -->
+<li>98. Program to accept float value and return rounded float value <br>
+  <span class="answer-link" onclick="toggleAnswer(98)">Answer</span>
+  <textarea id="answer98" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    float n;
+    cout << "Enter float: ";
+    cin >> n;
+    cout << "Rounded: " << round(n) << endl;
+    return 0;
+}
+
+Input: 4.6
+Output:
+Enter float: 4.6
+Rounded: 5
+  </textarea>
+</li>
+
+<!-- Program 99 -->
+<li>99. Method to compute sum of digits of integer <br>
+  <span class="answer-link" onclick="toggleAnswer(99)">Answer</span>
+  <textarea id="answer99" readonly>
+#include <iostream>
+using namespace std;
+
+int sumDigits(int n){
+    int sum=0;
+    while(n>0){
+        sum += n%10;
+        n/=10;
+    }
+    return sum;
+}
+
+int main() {
+    cout << "Sum of digits of 123: " << sumDigits(123) << endl;
+    return 0;
+}
+
+Output:
+Sum of digits of 123: 6
+  </textarea>
+</li>
+
+<!-- Program 100 -->
+<li>100. Method to calculate area of a triangle <br>
+  <span class="answer-link" onclick="toggleAnswer(100)">Answer</span>
+  <textarea id="answer100" readonly>
+#include <iostream>
+using namespace std;
+
+double areaTriangle(double base,double height){
+    return 0.5*base*height;
+}
+
+int main() {
+    cout << "Area: " << areaTriangle(5,6) << endl;
+    return 0;
+}
+
+Output:
+Area: 15
+  </textarea>
+</li>
+
+<li>101. Method to find area of pentagon <br>
+  <span class="answer-link" onclick="toggleAnswer(101)">Answer</span>
+  <textarea id="answer101" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+double areaPentagon(double side){
+    return (5*side*side)/(4*tan(M_PI/5));
+}
+
+int main() {
+    cout << "Area of pentagon with side 6: " << areaPentagon(6) << endl;
+    return 0;
+}
+
+Output:
+Area of pentagon with side 6: 61.937
+  </textarea>
+</li>
+
+<li>102. Method to check if number is even <br>
+  <span class="answer-link" onclick="toggleAnswer(102)">Answer</span>
+  <textarea id="answer102" readonly>
+#include <iostream>
+using namespace std;
+
+bool isEven(int n){ return n%2==0; }
+
+int main() {
+    int n=7;
+    cout << n << (isEven(n)?" is even":" is odd") << endl;
+    return 0;
+}
+
+Output:
+7 is odd
+  </textarea>
+</li>
+
+<li>103. Method to check if number is palindrome <br>
+  <span class="answer-link" onclick="toggleAnswer(103)">Answer</span>
+  <textarea id="answer103" readonly>
+#include <iostream>
+using namespace std;
+
+bool isPalindrome(int n){
+    int rev=0,temp=n;
+    while(temp>0){
+        rev = rev*10 + temp%10;
+        temp/=10;
+    }
+    return rev==n;
+}
+
+int main() {
+    int n=121;
+    cout << n << (isPalindrome(n)?" is palindrome":" is not palindrome") << endl;
+    return 0;
+}
+
+Output:
+121 is palindrome
+  </textarea>
+</li>
+
+<li>104. Method to display prime numbers between 1 to 20 <br>
+  <span class="answer-link" onclick="toggleAnswer(104)">Answer</span>
+  <textarea id="answer104" readonly>
+#include <iostream>
+using namespace std;
+
+bool isPrime(int n){
+    if(n<2) return false;
+    for(int i=2;i*i<=n;i++) if(n%i==0) return false;
+    return true;
+}
+
+int main() {
+    cout << "Primes between 1 and 20: ";
+    for(int i=1;i<=20;i++) if(isPrime(i)) cout << i << " ";
+    cout << endl;
+    return 0;
+}
+
+Output:
+Primes between 1 and 20: 2 3 5 7 11 13 17 19
+  </textarea>
+</li>
+
+<li>105. Method to find GCD and LCM of two numbers <br>
+  <span class="answer-link" onclick="toggleAnswer(105)">Answer</span>
+  <textarea id="answer105" readonly>
+#include <iostream>
+using namespace std;
+
+int gcd(int a,int b){
+    while(b!=0){
+        int t=b;
+        b=a%b;
+        a=t;
+    }
+    return a;
+}
+
+int lcm(int a,int b){
+    return (a*b)/gcd(a,b);
+}
+
+int main() {
+    int a=12,b=18;
+    cout << "GCD: " << gcd(a,b) << ", LCM: " << lcm(a,b) << endl;
+    return 0;
+}
+
+Output:
+GCD: 6, LCM: 36
+  </textarea>
+</li>
+
+<li>106. Method to calculate simple interest <br>
+  <span class="answer-link" onclick="toggleAnswer(106)">Answer</span>
+  <textarea id="answer106" readonly>
+#include <iostream>
+using namespace std;
+
+double simpleInterest(double p,double r,double t){
+    return (p*r*t)/100.0;
+}
+
+int main() {
+    cout << "SI: " << simpleInterest(1000,5,2) << endl;
+    return 0;
+}
+
+Output:
+SI: 100
+  </textarea>
+</li>
+
+<li>107. Method to calculate compound interest <br>
+  <span class="answer-link" onclick="toggleAnswer(107)">Answer</span>
+  <textarea id="answer107" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+double compoundInterest(double p,double r,double t){
+    return p*pow(1+r/100.0,t)-p;
+}
+
+int main() {
+    cout << "CI: " << compoundInterest(1000,5,2) << endl;
+    return 0;
+}
+
+Output:
+CI: 102.5
+  </textarea>
+</li>
+
+<li>108. Program to check character is vowel or consonant <br>
+  <span class="answer-link" onclick="toggleAnswer(108)">Answer</span>
+  <textarea id="answer108" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    char ch;
+    cout << "Enter char: ";
+    cin >> ch;
+    if(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u'||
+       ch=='A'||ch=='E'||ch=='I'||ch=='O'||ch=='U')
+       cout << ch << " is vowel" << endl;
+    else
+       cout << ch << " is consonant" << endl;
+    return 0;
+}
+
+Input: e
+Output:
+Enter char: e
+e is vowel
+  </textarea>
+</li>
+
+<li>109. Program to count vowels and consonants in string <br>
+  <span class="answer-link" onclick="toggleAnswer(109)">Answer</span>
+  <textarea id="answer109" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    int vowels=0,consonants=0;
+    cout << "Enter string: ";
+    cin >> s;
+    for(char c:s){
+        if(c=='a'||c=='e'||c=='i'||c=='o'||c=='u'||
+           c=='A'||c=='E'||c=='I'||c=='O'||c=='U') vowels++;
+        else consonants++;
+    }
+    cout << "Vowels: " << vowels << ", Consonants: " << consonants << endl;
+    return 0;
+}
+
+Input: hello
+Output:
+Vowels: 2, Consonants: 3
+  </textarea>
+</li>
+
+<li>110. Program to count words in string <br>
+  <span class="answer-link" onclick="toggleAnswer(110)">Answer</span>
+  <textarea id="answer110" readonly>
+#include <iostream>
+#include <string>
+#include <sstream>
+using namespace std;
+
+int main() {
+    string s;
+    cout << "Enter sentence: ";
+    getline(cin,s);
+    stringstream ss(s);
+    string word;
+    int count=0;
+    while(ss >> word) count++;
+    cout << "Word count: " << count << endl;
+    return 0;
+}
+
+Input: hello world
+Output:
+Word count: 2
+  </textarea>
+</li>
+
+<li>111. Program to remove duplicate characters from string <br>
+  <span class="answer-link" onclick="toggleAnswer(111)">Answer</span>
+  <textarea id="answer111" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cout << "Enter string: ";
+    cin >> s;
+    string res="";
+    for(char c:s){
+        if(res.find(c)==string::npos) res+=c;
+    }
+    cout << "Without duplicates: " << res << endl;
+    return 0;
+}
+
+Input: programming
+Output:
+Without duplicates: progamin
+  </textarea>
+</li>
+
+<li>112. Program to check palindrome string <br>
+  <span class="answer-link" onclick="toggleAnswer(112)">Answer</span>
+  <textarea id="answer112" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cout << "Enter string: ";
+    cin >> s;
+    string rev = s;
+    reverse(rev.begin(),rev.end());
+    if(s==rev) cout << s << " is palindrome" << endl;
+    else cout << s << " is not palindrome" << endl;
+    return 0;
+}
+
+Input: level
+Output:
+Enter string: level
+level is palindrome
+  </textarea>
+</li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</ol>
+<div class="back-home">
+  <button onclick="goHome()">⬅ Main Menu</button>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const textarea = document.getElementById("answer" + id);
+  textarea.style.display = textarea.style.display === "block" ? "none" : "block";
+}
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+</body>
+</html>

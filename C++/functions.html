@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ Language Topics</title>
+  <body>
+
+  <header>C++ Language Topics</header>
+
+  <div class="container">
+    <a href="arrays.html" class="card">Single Dimension Arrays</a><br>
+    <a href="functions.html" class="card">Functions</a><br>
+    <a href="strings.html" class="card">Strings</a><br>
+    <a href="multi_arrays.html" class="card">Multi-Dimension Arrays</a><br>
+    <a href="basic.html" class="card">BASIC PROGRAMING CONSTRUCTS</a><br>
+    <a href="inheritance.html" class="card">INHERITANCE</a><br>
+    <a href="data_conversion.html" class="card">data_conversion</a><br>
+     <a href="object_oriented_programing.html" class="card">OBJECT ORIENTED PROGRAMING</a><br>
+    <a href="operator_overloading.html" class="card">OPERATOR OVERLOADING</a><br>
+    <a href="virtual_functions.html" class="card">VIRTUAL FUNCTIONS</a><br>
+    <a href="file_handling.html" class="card">FILE HANDLING</a><br>  
+  </div>
+</body>
+  
+  -----------------------------------------------------------------------------------------
+<style >
+
+    header {
+  background-color: #003a86;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.intro {
+  background-color: #e0f3ff;
+  padding: 20px;
+  margin: 20px auto;
+  text-align: center;
+  width: 80%;
+  border-radius: 30px;
+  border: 1px solid red;
+}
+
+.intro h1 {
+  margin: 0;
+  color: blue;
+  font-size: 40px;
+}
+
+.intro p {
+  color: blue;
+  font-size: 20px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #003a86;
+  border-radius: 10px;
+  width: 220px;
+  margin: 15px;
+  padding: 15px;
+  text-align: center;
+  color: #003a86;
+  font-weight: bold;
+}
+ 
+
+</style>
+----------------------------------------------------------------------------------------------------------------------------
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ LANGUAGE - Functions</title>
+<style>
+body {
+  margin: 40px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+    background-image: url("11.jpg");
+  
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+h1 {
+  text-align: center;
+  color: #00f7ff;
+  font-weight: 800;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+ol {
+width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.253);
+    border-radius: 12px;
+}
+li {
+  margin-bottom: 30px;
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: #000000;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 10px;
+  border-radius: 6px;
+}
+.answer-link {
+  color: #398fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 8px;
+  text-decoration: none;
+}
+.answer-link:hover {
+  text-decoration: underline;
+}
+textarea {
+  width: 100%;
+  height: 320px;
+  display: none;
+  background-color: #fffcfc;
+  color: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 1em;
+  padding: 10px;
+}
+.back-home {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+.back-home button {
+  background-color: #01fff2;
+  color: #000;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1em;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.back-home button:hover {
+  background-color: #0076fd;
+}
+</style>
+</head>
+
+
+<body>
+<h1>C++ - Functions</h1>
+
+<ol>
+
+  <li>1. Program to find the smallest of three numbers <br>
+    <span class="answer-link" onclick="toggleAnswer(1)">Answer</span>
+    <textarea id="answer1" readonly>
+#include <iostream>
+using namespace std;
+
+int smallest(int a, int b, int c) {
+    return min(a, min(b, c));
+}
+
+int main() {
+    int num1, num2, num3;
+    cout << "Enter three numbers: ";
+    cin >> num1 >> num2 >> num3;
+
+    cout << "The smallest number is: " << smallest(num1, num2, num3) << endl;
+    return 0;
+}
+
+Input: 7 3 9
+Output:
+
+Enter three numbers: 7 3 9
+The smallest number is: 3
+    </textarea>
+  </li>
+
+
+  <li>2. Program to compute the average of three numbers <br>
+    <span class="answer-link" onclick="toggleAnswer(2)">Answer</span>
+    <textarea id="answer2" readonly>
+#include <iostream>
+using namespace std;
+
+double average(int a, int b, int c) {
+    return (a + b + c) / 3.0;
+}
+
+int main() {
+    int num1, num2, num3;
+    cout << "Enter three numbers: ";
+    cin >> num1 >> num2 >> num3;
+
+    cout << "The average is: " << average(num1, num2, num3) << endl;
+    return 0;
+}
+
+Input: 5 10 15
+Output:
+
+Enter three numbers: 5 10 15
+The average is: 10
+    </textarea>
+  </li>
+
+
+  <li>3. Program to display the middle character of a string <br>
+    <span class="answer-link" onclick="toggleAnswer(3)">Answer</span>
+    <textarea id="answer3" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str;
+    cout << "Enter a string: ";
+    cin >> str;
+
+    int len = str.length();
+    cout << "Middle character(s): ";
+    if (len % 2 == 0)
+        cout << str[len/2 - 1] << str[len/2] << endl;
+    else
+        cout << str[len/2] << endl;
+
+    return 0;
+}
+
+Input: hello
+Output:
+
+Enter a string: hello
+Middle character(s): l
+
+Input (even length): worlds
+Output:
+
+Enter a string: worlds
+Middle character(s): rl
+    </textarea>
+  </li>
+
+  
+  <li>4. Program to find all twin prime numbers less than 100 <br>
+    <span class="answer-link" onclick="toggleAnswer(4)">Answer</span>
+    <textarea id="answer4" readonly>
+#include <iostream>
+using namespace std;
+
+bool isPrime(int n) {
+    if (n < 2) return false;
+    for (int i = 2; i*i <= n; i++)
+        if (n % i == 0) return false;
+    return true;
+}
+
+int main() {
+    cout << "Twin primes less than 100:\n";
+    for (int i = 3; i < 100; i++) {
+        if (isPrime(i) && isPrime(i+2))
+            cout << "(" << i << ", " << i+2 << ")" << endl;
+    }
+    return 0;
+}
+
+Output:
+
+Twin primes less than 100:
+(3, 5)
+(5, 7)
+(11, 13)
+(17, 19)
+(29, 31)
+(41, 43)
+(59, 61)
+(71, 73)
+    </textarea>
+  </li>
+
+  
+  <li>5. Program to count the number of digits equal to 2 in an integer <br>
+    <span class="answer-link" onclick="toggleAnswer(5)">Answer</span>
+    <textarea id="answer5" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter a non-negative integer: ";
+    cin >> n;
+
+    int count = 0, temp = n;
+    while (temp > 0) {
+        if (temp % 10 == 2)
+            count++;
+        temp /= 10;
+    }
+
+    cout << "Number of digits equal to 2: " << count << endl;
+    return 0;
+}
+
+Input: 12252
+Output:
+
+Enter a non-negative integer: 12252
+Number of digits equal to 2: 3
+    </textarea>
+  </li>
+
+  
+  <li>6. Program to check if three integers are consecutive <br>
+    <span class="answer-link" onclick="toggleAnswer(6)">Answer</span>
+    <textarea id="answer6" readonly>
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int a, b, c;
+    cout << "Enter three integers: ";
+    cin >> a >> b >> c;
+
+    int arr[3] = {a, b, c};
+    sort(arr, arr+3);
+
+    if (arr[1] == arr[0]+1 && arr[2] == arr[1]+1)
+        cout << "The numbers are consecutive." << endl;
+    else
+        cout << "The numbers are not consecutive." << endl;
+
+    return 0;
+}
+
+Input: 5 7 6
+Output:
+
+Enter three integers: 5 7 6
+The numbers are consecutive.
+    </textarea>
+  </li>
+
+  <li>7. Program to check if all characters in a string are vowels <br>
+    <span class="answer-link" onclick="toggleAnswer(7)">Answer</span>
+    <textarea id="answer7" readonly>
+#include <iostream>
+#include <string>
+using namespace std;
+
+bool allVowels(string str) {
+    for (char ch : str) {
+        ch = tolower(ch);
+        if (ch != 'a' && ch != 'e' && ch != 'i' && ch != 'o' && ch != 'u')
+            return false;
+    }
+    return true;
+}
+
+int main() {
+    string str;
+    cout << "Enter a string: ";
+    cin >> str;
+
+    if (allVowels(str))
+        cout << "All characters are vowels." << endl;
+    else
+        cout << "Not all characters are vowels." << endl;
+
+    return 0;
+}
+
+Input: apple
+Output:
+
+Enter a string: apple
+Not all characters are vowels.
+    </textarea>
+  </li>
+</ol>
+
+<div class="back-home">
+  <button onclick="goHome()">⬅ Main Menu</button>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const textarea = document.getElementById("answer" + id);
+  textarea.style.display = textarea.style.display === "block" ? "none" : "block";
+}
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+</body>
+</html>
+

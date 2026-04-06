@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ Language Topics</title>
+  <body>
+
+  <header>C++ Language Topics</header>
+
+  <div class="container">
+    <a href="arrays.html" class="card">Single Dimension Arrays</a><br>
+    <a href="functions.html" class="card">Functions</a><br>
+    <a href="strings.html" class="card">Strings</a><br>
+    <a href="multi_arrays.html" class="card">Multi-Dimension Arrays</a><br>
+    <a href="basic.html" class="card">BASIC PROGRAMING CONSTRUCTS</a><br>
+    <a href="inheritance.html" class="card">INHERITANCE</a><br>
+    <a href="data_conversion.html" class="card">data_conversion</a><br>
+     <a href="object_oriented_programing.html" class="card">OBJECT ORIENTED PROGRAMING</a><br>
+    <a href="operator_overloading.html" class="card">OPERATOR OVERLOADING</a><br>
+    <a href="virtual_functions.html" class="card">VIRTUAL FUNCTIONS</a><br>
+    <a href="file_handling.html" class="card">FILE HANDLING</a><br>  
+  </div>
+</body>
+  
+  -----------------------------------------------------------------------------------------
+<style >
+
+    header {
+  background-color: #003a86;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.intro {
+  background-color: #e0f3ff;
+  padding: 20px;
+  margin: 20px auto;
+  text-align: center;
+  width: 80%;
+  border-radius: 30px;
+  border: 1px solid red;
+}
+
+.intro h1 {
+  margin: 0;
+  color: blue;
+  font-size: 40px;
+}
+
+.intro p {
+  color: blue;
+  font-size: 20px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #003a86;
+  border-radius: 10px;
+  width: 220px;
+  margin: 15px;
+  padding: 15px;
+  text-align: center;
+  color: #003a86;
+  font-weight: bold;
+}
+ 
+
+</style>
+----------------------------------------------------------------------------------------------------------------------------
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ LANGUAGE - Object oriented programming. </title>
+<style>
+body {
+  margin: 40px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+    background-image: url("11.jpg");
+  
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+h1 {
+  text-align: center;
+  color: #00f7ff;
+  font-weight: 800;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+ol {
+width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.253);
+    border-radius: 12px;
+}
+li {
+  margin-bottom: 30px;
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: #000000;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 10px;
+  border-radius: 6px;
+}
+.answer-link {
+  color: #398fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 8px;
+  text-decoration: none;
+}
+.answer-link:hover {
+  text-decoration: underline;
+}
+textarea {
+  width: 100%;
+  height: 320px;
+  display: none;
+  background-color: #fffcfc;
+  color: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 1em;
+  padding: 10px;
+}
+.back-home {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+.back-home button {
+  background-color: #01fff2;
+  color: #000;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1em;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.back-home button:hover {
+  background-color: #0076fd;
+}
+</style>
+</head>
+<body>
+<h1>C++ - Object oriented programming </h1>
+
+<ol>
+
+  <li>1. Person class with name and age; create two instances, print name and age.<br>
+    <span class="answer-link" onclick="toggleAnswer(1)">Answer</span>
+    <textarea id="answer1" readonly>
+#include <iostream>
+using namespace std;
+
+class Person {
+public:
+    string name;
+    int age;
+    Person(string n, int a) : name(n), age(a) {}
+};
+
+int main() {
+    Person p1("Alice", 25);
+    Person p2("Bob", 30);
+    cout << p1.name << " " << p1.age << endl;
+    cout << p2.name << " " << p2.age << endl;
+    return 0;
+}
+
+Output:
+Alice 25
+Bob 30
+    </textarea>
+  </li>
+
+
+  <li>2. Dog class with name and breed; create two instances, modify using setters, print updated values.<br>
+    <span class="answer-link" onclick="toggleAnswer(2)">Answer</span>
+    <textarea id="answer2" readonly>
+#include <iostream>
+using namespace std;
+
+class Dog {
+public:
+    string name, breed;
+    Dog(string n, string b) : name(n), breed(b) {}
+    void setName(string n) { name=n; }
+    void setBreed(string b) { breed=b; }
+};
+
+int main() {
+    Dog d1("Rex", "Bulldog");
+    Dog d2("Max", "Beagle");
+    d1.setName("Buddy"); d1.setBreed("Labrador");
+    d2.setName("Charlie"); d2.setBreed("Poodle");
+    cout << d1.name << " " << d1.breed << endl;
+    cout << d2.name << " " << d2.breed << endl;
+    return 0;
+}
+
+Output:
+Buddy Labrador
+Charlie Poodle
+    </textarea>
+  </li>
+
+
+  <li>3. Rectangle class with width and height; calculate area and perimeter.<br>
+    <span class="answer-link" onclick="toggleAnswer(3)">Answer</span>
+    <textarea id="answer3" readonly>
+#include <iostream>
+using namespace std;
+
+class Rectangle {
+public:
+    double width, height;
+    Rectangle(double w, double h) : width(w), height(h) {}
+    double area() { return width*height; }
+    double perimeter() { return 2*(width+height); }
+};
+
+int main() {
+    Rectangle r(4,5);
+    cout << "Area: " << r.area() << ", Perimeter: " << r.perimeter() << endl;
+    return 0;
+}
+
+Output:
+Area: 20, Perimeter: 18
+    </textarea>
+  </li>
+
+
+  <li>4. Circle class with radius; calculate area and circumference.<br>
+    <span class="answer-link" onclick="toggleAnswer(4)">Answer</span>
+    <textarea id="answer4" readonly>
+#include <iostream>
+using namespace std;
+
+class Circle {
+public:
+    double radius;
+    Circle(double r) : radius(r) {}
+    double area() { return 3.14159*radius*radius; }
+    double circumference() { return 2*3.14159*radius; }
+};
+
+int main() {
+    Circle c(3);
+    cout << "Area: " << c.area() << ", Circumference: " << c.circumference() << endl;
+    return 0;
+}
+
+Output:
+Area: 28.2743, Circumference: 18.8495
+    </textarea>
+  </li>
+
+
+  <li>5. Book class with title, author, ISBN; add/remove books from collection.<br>
+    <span class="answer-link" onclick="toggleAnswer(5)">Answer</span>
+    <textarea id="answer5" readonly>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Book {
+public:
+    string title, author, ISBN;
+    Book(string t, string a, string i) : title(t), author(a), ISBN(i) {}
+};
+
+class Library {
+public:
+    vector<Book> books;
+    void addBook(Book b) { books.push_back(b); }
+    void removeBook(string title) {
+        for(int i=0;i<books.size();i++)
+            if(books[i].title==title){ books.erase(books.begin()+i); break;}
+    }
+};
+
+int main() {
+    Library lib;
+    lib.addBook(Book("C++", "Bjarne", "123"));
+    lib.addBook(Book("Java", "James", "456"));
+    lib.removeBook("C++");
+    cout << "Books left: " << lib.books.size() << endl;
+    return 0;
+}
+
+Output:
+Books left: 1
+    </textarea>
+  </li>
+
+
+  <li>6. Employee with name, job title, salary; methods to calculate/update salary.<br>
+    <span class="answer-link" onclick="toggleAnswer(6)">Answer</span>
+    <textarea id="answer6" readonly>
+#include <iostream>
+using namespace std;
+
+class Employee {
+public:
+    string name, job;
+    double salary;
+    Employee(string n, string j, double s) : name(n), job(j), salary(s) {}
+    void giveRaise(double amount) { salary+=amount; }
+};
+
+int main() {
+    Employee e("Alice","Manager",5000);
+    e.giveRaise(500);
+    cout << e.name << " " << e.job << " " << e.salary << endl;
+    return 0;
+}
+
+Output:
+Alice Manager 5500
+    </textarea>
+  </li>
+
+ 
+  <li>7. Bank with accounts; methods to add/remove accounts, deposit/withdraw; Account class for customer details.<br>
+    <span class="answer-link" onclick="toggleAnswer(7)">Answer</span>
+    <textarea id="answer7" readonly>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Account {
+public:
+    string name;
+    double balance;
+    Account(string n, double b) : name(n), balance(b) {}
+};
+
+class Bank {
+public:
+    vector<Account> accounts;
+    void addAccount(Account a) { accounts.push_back(a); }
+    void deposit(string n, double amt) {
+        for(auto &a: accounts)
+            if(a.name==n) a.balance+=amt;
+    }
+};
+
+int main() {
+    Bank b;
+    b.addAccount(Account("Alice",1000));
+    b.deposit("Alice",500);
+    cout << "Balance: " << b.accounts[0].balance << endl;
+    return 0;
+}
+
+Output:
+Balance: 1500
+    </textarea>
+  </li>
+
+  <li>8. TrafficLight with color and duration; methods to change color and check red/green.<br>
+    <span class="answer-link" onclick="toggleAnswer(8)">Answer</span>
+    <textarea id="answer8" readonly>
+#include <iostream>
+using namespace std;
+
+class TrafficLight {
+public:
+    string color;
+    int duration;
+    TrafficLight(string c, int d) : color(c), duration(d) {}
+    void changeColor(string c) { color=c; }
+    bool isRed() { return color=="Red"; }
+};
+
+int main() {
+    TrafficLight t("Red",30);
+    cout << "Is red? " << t.isRed() << endl;
+    t.changeColor("Green");
+    cout << "Is red? " << t.isRed() << endl;
+    return 0;
+}
+
+Output:
+Is red? 1
+Is red? 0
+    </textarea>
+  </li>
+
+
+  <li>9. Employee with name, salary, hire date; method to calculate years of service.<br>
+    <span class="answer-link" onclick="toggleAnswer(9)">Answer</span>
+    <textarea id="answer9" readonly>
+#include <iostream>
+using namespace std;
+
+class Employee {
+public:
+    string name;
+    int salary, hireYear;
+    Employee(string n, int s, int h) : name(n), salary(s), hireYear(h) {}
+    int yearsOfService(int currentYear) { return currentYear-hireYear; }
+};
+
+int main() {
+    Employee e("Alice",5000,2015);
+    cout << "Years of service: " << e.yearsOfService(2023) << endl;
+    return 0;
+}
+
+Output:
+Years of service: 8
+    </textarea>
+  </li>
+
+  <li>10. Student with name, grade, courses; add/remove courses.<br>
+    <span class="answer-link" onclick="toggleAnswer(10)">Answer</span>
+    <textarea id="answer10" readonly>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Student {
+public:
+    string name;
+    int grade;
+    vector<string> courses;
+    Student(string n, int g) : name(n), grade(g) {}
+    void addCourse(string c) { courses.push_back(c); }
+    void removeCourse(string c) {
+        for(int i=0;i<courses.size();i++)
+            if(courses[i]==c){ courses.erase(courses.begin()+i); break;}
+    }
+
+int main() {
+    Student s("Alice",10);
+    s.addCourse("Math");
+    s.addCourse("English");
+    s.removeCourse("Math");
+    cout << "Courses left: " << s.courses.size() << endl;
+    return 0;
+}
+
+Output:
+Courses left: 1
+    </textarea>
+  </li>
+
+    <li>11. Create a class called "Library" with a collection of books and methods to add and remove books.<br>
+    <span class="answer-link" onclick="toggleAnswer(11)">Answer</span>
+    <textarea id="answer11" readonly>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Book {
+public:
+    string title;
+    Book(string t) : title(t) {}
+};
+
+class Library {
+public:
+    vector<Book> books;
+    void addBook(Book b) { books.push_back(b); }
+    void removeBook(string title) {
+        for(int i=0;i<books.size();i++)
+            if(books[i].title==title){ books.erase(books.begin()+i); break;}
+    }
+};
+
+int main() {
+    Library lib;
+    lib.addBook(Book("C++ Basics"));
+    lib.addBook(Book("Data Structures"));
+    lib.removeBook("C++ Basics");
+    cout << "Books in library: " << lib.books.size() << endl;
+    return 0;
+}
+
+Output:
+Books in library: 1
+    </textarea>
+  </li>
+
+  <li>12. Create a class "Airplane" with flight number, destination, departure time; methods to check status and delay.<br>
+    <span class="answer-link" onclick="toggleAnswer(12)">Answer</span>
+    <textarea id="answer12" readonly>
+#include <iostream>
+using namespace std;
+
+class Airplane {
+public:
+    string flightNumber;
+    string destination;
+    string departureTime;
+    bool delayed;
+    Airplane(string f, string d, string t) : flightNumber(f), destination(d), departureTime(t), delayed(false) {}
+    void delay() { delayed = true; }
+    void status() { cout << "Flight " << flightNumber << " is " << (delayed ? "delayed" : "on time") << endl; }
+};
+
+int main() {
+    Airplane a("AI101", "Paris", "10:00");
+    a.status();
+    a.delay();
+    a.status();
+    return 0;
+}
+
+Output:
+Flight AI101 is on time
+Flight AI101 is delayed
+    </textarea>
+  </li>
+
+  <li>13. Create a class "Inventory" with products; methods to add/remove products and check low inventory.<br>
+    <span class="answer-link" onclick="toggleAnswer(13)">Answer</span>
+    <textarea id="answer13" readonly>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Product {
+public:
+    string name;
+    int quantity;
+    Product(string n, int q) : name(n), quantity(q) {}
+};
+
+class Inventory {
+public:
+    vector<Product> products;
+    void addProduct(Product p) { products.push_back(p); }
+    void removeProduct(string name) {
+        for(int i=0;i<products.size();i++)
+            if(products[i].name==name){ products.erase(products.begin()+i); break;}
+    }
+    void checkLowInventory(int threshold) {
+        for(auto &p: products)
+            if(p.quantity < threshold)
+                cout << p.name << " is low in stock\n";
+    }
+};
+
+int main() {
+    Inventory inv;
+    inv.addProduct(Product("Laptop", 5));
+    inv.addProduct(Product("Mouse", 20));
+    inv.checkLowInventory(10);
+    return 0;
+}
+
+Output:
+Laptop is low in stock
+    </textarea>
+  </li>
+
+  <li>14. Create a class "School" with students, teachers, classes; methods to add/remove students/teachers and create classes.<br>
+    <span class="answer-link" onclick="toggleAnswer(14)">Answer</span>
+    <textarea id="answer14" readonly>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class School {
+public:
+    vector<string> students;
+    vector<string> teachers;
+    vector<string> classes;
+    void addStudent(string s) { students.push_back(s); }
+    void addTeacher(string t) { teachers.push_back(t); }
+    void createClass(string c) { classes.push_back(c); }
+};
+
+int main() {
+    School s;
+    s.addStudent("Alice");
+    s.addTeacher("Mr. Smith");
+    s.createClass("Math");
+    cout << "Students: " << s.students.size() << ", Teachers: " << s.teachers.size() << ", Classes: " << s.classes.size() << endl;
+    return 0;
+}
+
+Output:
+Students: 1, Teachers: 1, Classes: 1
+    </textarea>
+  </li>
+
+  <li>15. Create a class "MusicLibrary" with songs; methods to add/remove songs and play random song.<br>
+    <span class="answer-link" onclick="toggleAnswer(15)">Answer</span>
+    <textarea id="answer15" readonly>
+#include <iostream>
+#include <vector>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+class MusicLibrary {
+public:
+    vector<string> songs;
+    void addSong(string s) { songs.push_back(s); }
+    void removeSong(string s) {
+        for(int i=0;i<songs.size();i++)
+            if(songs[i]==s){ songs.erase(songs.begin()+i); break;}
+    }
+    void playRandom() {
+        srand(time(0));
+        int idx = rand() % songs.size();
+        cout << "Playing: " << songs[idx] << endl;
+    }
+};
+
+int main() {
+    MusicLibrary m;
+    m.addSong("Song A");
+    m.addSong("Song B");
+    m.playRandom();
+    return 0;
+}
+
+Output (example):
+Playing: Song B
+    </textarea>
+  </li>
+
+  <li>16. Create an abstract class "Shape" with area and perimeter; subclasses Rectangle, Circle, Triangle.<br>
+    <span class="answer-link" onclick="toggleAnswer(16)">Answer</span>
+    <textarea id="answer16" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+class Shape {
+public:
+    virtual double area() = 0;
+    virtual double perimeter() = 0;
+};
+
+class Rectangle : public Shape {
+    double w,h;
+public:
+    Rectangle(double width, double height) : w(width), h(height) {}
+    double area() { return w*h; }
+    double perimeter() { return 2*(w+h); }
+};
+
+class Circle : public Shape {
+    double r;
+public:
+    Circle(double radius) : r(radius) {}
+    double area() { return 3.14159*r*r; }
+    double perimeter() { return 2*3.14159*r; }
+};
+
+int main() {
+    Rectangle r(5,3);
+    Circle c(4);
+    cout << "Rectangle area: " << r.area() << ", perimeter: " << r.perimeter() << endl;
+    cout << "Circle area: " << c.area() << ", perimeter: " << c.perimeter() << endl;
+    return 0;
+}
+
+Output:
+Rectangle area: 15, perimeter: 16
+Circle area: 50.2654, perimeter: 25.1327
+    </textarea>
+  </li>
+
+  <li>17. Create a class "Movie" with title, director, actors, reviews; add/retrieve reviews.<br>
+    <span class="answer-link" onclick="toggleAnswer(17)">Answer</span>
+    <textarea id="answer17" readonly>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Movie {
+public:
+    string title, director;
+    vector<string> actors;
+    vector<string> reviews;
+    Movie(string t, string d) : title(t), director(d) {}
+    void addReview(string r) { reviews.push_back(r); }
+    void showReviews() {
+        for(auto &r: reviews) cout << r << endl;
+    }
+};
+
+int main() {
+    Movie m("Inception", "Nolan");
+    m.addReview("Amazing!");
+    m.addReview("Mind-blowing");
+    m.showReviews();
+    return 0;
+}
+
+Output:
+Amazing!
+Mind-blowing
+    </textarea>
+  </li>
+
+  <li>18. Create a class "Restaurant" with menu items, prices, ratings; methods to add/remove items and calculate average rating.<br>
+    <span class="answer-link" onclick="toggleAnswer(18)">Answer</span>
+    <textarea id="answer18" readonly>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Restaurant {
+public:
+    vector<string> menu;
+    vector<double> prices;
+    vector<double> ratings;
+    void addItem(string item, double price) { menu.push_back(item); prices.push_back(price); }
+    void addRating(double r) { ratings.push_back(r); }
+    double averageRating() {
+        double sum=0; for(auto r: ratings) sum+=r;
+        return ratings.size() ? sum/ratings.size() : 0;
+    }
+};
+
+int main() {
+    Restaurant r;
+    r.addItem("Pizza", 10);
+    r.addRating(4.5);
+    r.addRating(5);
+    cout << "Average rating: " << r.averageRating() << endl;
+    return 0;
+}
+
+Output:
+Average rating: 4.75
+    </textarea>
+  </li>
+
+    <li>19. Class to search flights/hotels and book/cancel reservations.<br>
+    <span class="answer-link" onclick="toggleAnswer(19)">Answer</span>
+    <textarea id="answer19" readonly>
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+class ReservationSystem {
+public:
+    vector<string> flights;
+    vector<string> hotels;
+    void addFlight(string f) { flights.push_back(f); }
+    void addHotel(string h) { hotels.push_back(h); }
+    void bookFlight(string f) { cout << "Booked flight: " << f << endl; }
+    void cancelFlight(string f) { cout << "Cancelled flight: " << f << endl; }
+};
+
+int main() {
+    ReservationSystem rs;
+    rs.addFlight("AI101");
+    rs.addHotel("Hilton");
+    rs.bookFlight("AI101");
+    rs.cancelFlight("AI101");
+    return 0;
+}
+
+Output:
+Booked flight: AI101
+Cancelled flight: AI101
+    </textarea>
+  </li>
+
+  <li>20. Example of default constructor.<br>
+    <span class="answer-link" onclick="toggleAnswer(20)">Answer</span>
+    <textarea id="answer20" readonly>
+#include <iostream>
+using namespace std;
+
+class Sample {
+public:
+    int x;
+    Sample() { x = 10; }
+};
+
+int main() {
+    Sample s;
+    cout << "Value: " << s.x << endl;
+    return 0;
+}
+
+Output:
+Value: 10
+    </textarea>
+  </li>
+
+  <li>21. Example of parameterized constructor.<br>
+    <span class="answer-link" onclick="toggleAnswer(21)">Answer</span>
+    <textarea id="answer21" readonly>
+#include <iostream>
+using namespace std;
+
+class Sample {
+public:
+    int x;
+    Sample(int val) { x = val; }
+};
+
+int main() {
+    Sample s(25);
+    cout << "Value: " << s.x << endl;
+    return 0;
+}
+
+Output:
+Value: 25
+    </textarea>
+  </li>
+
+  <li>22. Example of copy constructor.<br>
+    <span class="answer-link" onclick="toggleAnswer(22)">Answer</span>
+    <textarea id="answer22" readonly>
+#include <iostream>
+using namespace std;
+
+class Sample {
+public:
+    int x;
+    Sample(int val) : x(val) {}
+    Sample(const Sample &s) { x = s.x; }
+};
+
+int main() {
+    Sample s1(50);
+    Sample s2 = s1;
+    cout << "Copied value: " << s2.x << endl;
+    return 0;
+}
+
+Output:
+Copied value: 50
+    </textarea>
+  </li>
+
+  <li>23. Enter rollno, name, class for 10 students; rollno auto-generated.<br>
+    <span class="answer-link" onclick="toggleAnswer(23)">Answer</span>
+    <textarea id="answer23" readonly>
+#include <iostream>
+using namespace std;
+
+class Student {
+public:
+    static int rollCounter;
+    int rollno;
+    string name, sclass;
+    Student(string n, string c) { rollno = ++rollCounter; name=n; sclass=c; }
+};
+
+int Student::rollCounter = 0;
+
+int main() {
+    Student students[10] = {
+        {"Alice","10A"},{"Bob","10B"},{"Charlie","10C"},{"David","10D"},{"Eve","10E"},
+        {"Frank","10F"},{"Grace","10G"},{"Hannah","10H"},{"Ivy","10I"},{"Jack","10J"}
+    };
+    for(auto s: students) cout << s.rollno << " " << s.name << " " << s.sclass << endl;
+    return 0;
+}
+
+Output:
+1 Alice 10A
+2 Bob 10B
+3 Charlie 10C
+4 David 10D
+5 Eve 10E
+6 Frank 10F
+7 Grace 10G
+8 Hannah 10H
+9 Ivy 10I
+10 Jack 10J
+    </textarea>
+  </li>
+
+  <li>24. Area of circle and rectangle using method overloading.<br>
+    <span class="answer-link" onclick="toggleAnswer(24)">Answer</span>
+    <textarea id="answer24" readonly>
+#include <iostream>
+using namespace std;
+
+class Shape {
+public:
+    double area(double r) { return 3.14159*r*r; } // circle
+    double area(double w, double h) { return w*h; } // rectangle
+};
+
+int main() {
+    Shape s;
+    cout << "Circle area: " << s.area(5) << endl;
+    cout << "Rectangle area: " << s.area(4,6) << endl;
+    return 0;
+}
+
+Output:
+Circle area: 78.5397
+Rectangle area: 24
+    </textarea>
+  </li>
+
+  <li>25. Person with private name, age, country; getter/setter methods.<br>
+    <span class="answer-link" onclick="toggleAnswer(25)">Answer</span>
+    <textarea id="answer25" readonly>
+#include <iostream>
+using namespace std;
+
+class Person {
+private:
+    string name, country;
+    int age;
+public:
+    void setName(string n) { name=n; }
+    void setAge(int a) { age=a; }
+    void setCountry(string c) { country=c; }
+    string getName() { return name; }
+    int getAge() { return age; }
+    string getCountry() { return country; }
+};
+
+int main() {
+    Person p;
+    p.setName("Alice");
+    p.setAge(25);
+    p.setCountry("USA");
+    cout << p.getName() << " " << p.getAge() << " " << p.getCountry() << endl;
+    return 0;
+}
+
+Output:
+Alice 25 USA
+    </textarea>
+  </li>
+
+  <li>26. BankAccount with private accountNumber, balance; getter/setter methods.<br>
+    <span class="answer-link" onclick="toggleAnswer(26)">Answer</span>
+    <textarea id="answer26" readonly>
+#include <iostream>
+using namespace std;
+
+class BankAccount {
+private:
+    int accountNumber;
+    double balance;
+public:
+    void setAccountNumber(int a) { accountNumber=a; }
+    void setBalance(double b) { balance=b; }
+    int getAccountNumber() { return accountNumber; }
+    double getBalance() { return balance; }
+};
+
+int main() {
+    BankAccount b;
+    b.setAccountNumber(12345);
+    b.setBalance(5000);
+    cout << "Account: " << b.getAccountNumber() << ", Balance: " << b.getBalance() << endl;
+    return 0;
+}
+
+Output:
+Account: 12345, Balance: 5000
+    </textarea>
+  </li>
+
+  <li>27. Rectangle with private length, width; getter/setter methods.<br>
+    <span class="answer-link" onclick="toggleAnswer(27)">Answer</span>
+    <textarea id="answer27" readonly>
+#include <iostream>
+using namespace std;
+
+class Rectangle {
+private:
+    double length, width;
+public:
+    void setLength(double l) { length=l; }
+    void setWidth(double w) { width=w; }
+    double getLength() { return length; }
+    double getWidth() { return width; }
+};
+
+int main() {
+    Rectangle r;
+    r.setLength(5);
+    r.setWidth(3);
+    cout << "Length: " << r.getLength() << ", Width: " << r.getWidth() << endl;
+    return 0;
+}
+
+Output:
+Length: 5, Width: 3
+    </textarea>
+  </li>
+
+  <li>28. Employee with private id, name, salary; getters/setters for id/name, formatted getter for salary.<br>
+    <span class="answer-link" onclick="toggleAnswer(28)">Answer</span>
+    <textarea id="answer28" readonly>
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+class Employee {
+private:
+    int employee_id;
+    string employee_name;
+    double employee_salary;
+public:
+    void setID(int id) { employee_id=id; }
+    void setName(string n) { employee_name=n; }
+    int getID() { return employee_id; }
+    string getName() { return employee_name; }
+    string getSalary() { 
+        string s = "$" + to_string(employee_salary);
+        return s;
+    }
+    Employee(double s) : employee_salary(s) {}
+};
+
+int main() {
+    Employee e(5000);
+    e.setID(101); e.setName("Alice");
+    cout << e.getID() << " " << e.getName() << " " << e.getSalary() << endl;
+    return 0;
+}
+
+Output:
+101 Alice $5000.000000
+    </textarea>
+  </li>
+
+  <li>29. Circle with private radius; getter/setter, calculateArea() and calculatePerimeter().<br>
+    <span class="answer-link" onclick="toggleAnswer(29)">Answer</span>
+    <textarea id="answer29" readonly>
+#include <iostream>
+using namespace std;
+
+class Circle {
+private:
+    double radius;
+public:
+    void setRadius(double r) { radius=r; }
+    double getRadius() { return radius; }
+    double calculateArea() { return 3.14159*radius*radius; }
+    double calculatePerimeter() { return 2*3.14159*radius; }
+};
+
+int main() {
+    Circle c;
+    c.setRadius(5);
+    cout << "Area: " << c.calculateArea() << ", Perimeter: " << c.calculatePerimeter() << endl;
+    return 0;
+}
+
+Output:
+Area: 78.5397, Perimeter: 31.4159
+    </textarea>
+  </li>
+
+  <li>30. Car with private company, model, year, mileage; getter/setter for first three, getter for mileage.<br>
+    <span class="answer-link" onclick="toggleAnswer(30)">Answer</span>
+    <textarea id="answer30" readonly>
+#include <iostream>
+using namespace std;
+
+class Car {
+private:
+    string company_name, model_name;
+    int year;
+    double mileage;
+public:
+    void setCompanyName(string c) { company_name=c; }
+    void setModelName(string m) { model_name=m; }
+    void setYear(int y) { year=y; }
+    string getCompanyName() { return company_name; }
+    string getModelName() { return model_name; }
+    int getYear() { return year; }
+    double getMileage() { return mileage; }
+    Car(double m) : mileage(m) {}
+};
+
+int main() {
+    Car c(15000);
+    c.setCompanyName("Toyota");
+    c.setModelName("Corolla");
+    c.setYear(2020);
+    cout << c.getCompanyName() << " " << c.getModelName() << " " << c.getYear() << " Mileage: " << c.getMileage() << endl;
+    return 0;
+}
+
+Output:
+Toyota Corolla 2020 Mileage: 15000
+    </textarea>
+  </li>
+
+  <li>31. Student with private id, name, grades; getter/setter for id/name, addGrade() method.<br>
+    <span class="answer-link" onclick="toggleAnswer(31)">Answer</span>
+    <textarea id="answer31" readonly>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Student {
+private:
+    int student_id;
+    string student_name;
+    vector<int> grades;
+public:
+    void setID(int id) { student_id=id; }
+    void setName(string n) { student_name=n; }
+    int getID() { return student_id; }
+    string getName() { return student_name; }
+    void addGrade(int g) { if(g>=0 && g<=100) grades.push_back(g); }
+    void printGrades() { for(auto g: grades) cout << g << " "; cout << endl; }
+};
+
+int main() {
+    Student s;
+    s.setID(1); s.setName("Alice");
+    s.addGrade(95); s.addGrade(87);
+    s.printGrades();
+    return 0;
+}
+
+Output:
+95 87
+    </textarea>
+  </li>
+  </ol>
+
+
+<div class="back-home">
+  <button onclick="goHome()">⬅ Main Menu</button>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const textarea = document.getElementById("answer" + id);
+  textarea.style.display = textarea.style.display === "block" ? "none" : "block";
+}
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+</body>
+</html>

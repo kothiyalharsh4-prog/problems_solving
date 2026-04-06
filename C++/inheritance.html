@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ Language Topics</title>
+  <body>
+
+  <header>C++ Language Topics</header>
+
+  <div class="container">
+    <a href="arrays.html" class="card">Single Dimension Arrays</a><br>
+    <a href="functions.html" class="card">Functions</a><br>
+    <a href="strings.html" class="card">Strings</a><br>
+    <a href="multi_arrays.html" class="card">Multi-Dimension Arrays</a><br>
+    <a href="basic.html" class="card">BASIC PROGRAMING CONSTRUCTS</a><br>
+    <a href="inheritance.html" class="card">INHERITANCE</a><br>
+    <a href="data_conversion.html" class="card">data_conversion</a><br>
+     <a href="object_oriented_programing.html" class="card">OBJECT ORIENTED PROGRAMING</a><br>
+    <a href="operator_overloading.html" class="card">OPERATOR OVERLOADING</a><br>
+    <a href="virtual_functions.html" class="card">VIRTUAL FUNCTIONS</a><br>
+    <a href="file_handling.html" class="card">FILE HANDLING</a><br>  
+  </div>
+</body>
+  
+  -----------------------------------------------------------------------------------------
+<style >
+
+    header {
+  background-color: #003a86;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.intro {
+  background-color: #e0f3ff;
+  padding: 20px;
+  margin: 20px auto;
+  text-align: center;
+  width: 80%;
+  border-radius: 30px;
+  border: 1px solid red;
+}
+
+.intro h1 {
+  margin: 0;
+  color: blue;
+  font-size: 40px;
+}
+
+.intro p {
+  color: blue;
+  font-size: 20px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #003a86;
+  border-radius: 10px;
+  width: 220px;
+  margin: 15px;
+  padding: 15px;
+  text-align: center;
+  color: #003a86;
+  font-weight: bold;
+}
+ 
+
+</style>
+----------------------------------------------------------------------------------------------------------------------------
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ LANGUAGE - Inheritance</title>
+<style>
+body {
+  margin: 40px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+    background-image: url("11.jpg");
+ 
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+h1 {
+  text-align: center;
+  color: #00f7ff;
+  font-weight: 800;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+ol {
+width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.253);
+    border-radius: 12px;
+}
+li {
+  margin-bottom: 30px;
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: #000000;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 10px;
+  border-radius: 6px;
+}
+.answer-link {
+  color: #398fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 8px;
+  text-decoration: none;
+}
+.answer-link:hover {
+  text-decoration: underline;
+}
+textarea {
+  width: 100%;
+  height: 320px;
+  display: none;
+  background-color: #fffcfc;
+  color: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 1em;
+  padding: 10px;
+}
+.back-home {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+.back-home button {
+  background-color: #01fff2;
+  color: #000;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1em;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.back-home button:hover {
+  background-color: #0076fd;
+}
+</style>
+</head>
+
+<body>
+<h1>C++ LANGUAGE - Inheritance</h1>
+
+<ol>
+  <li>1. Write a C++ program to create a class called Animal with a method called makeSound(). Create a derived class called Cat that overrides the makeSound() method to bark. <br>
+    <span class="answer-link" onclick="toggleAnswer(1)">Answer</span>
+    <textarea id="answer1" readonly>
+#include <iostream>
+using namespace std;
+
+class Animal {
+public:
+    virtual void makeSound() {
+        cout << "Some generic animal sound" << endl;
+    }
+};
+
+class Cat : public Animal {
+public:
+    void makeSound() override {
+        cout << "Meow" << endl;
+    }
+};
+
+int main() {
+    Animal a;
+    Cat c;
+
+    a.makeSound(); // Animal sound
+    c.makeSound(); // Cat sound
+
+    return 0;
+}
+
+Output:
+
+Some generic animal sound
+Meow
+    </textarea>
+  </li>
+
+  <li>2.Write a C++ program to create a class called Vehicle with a method called drive(). Create a derived class called Car that overrides the drive() method to print "Repairing a car".<br>
+    <span class="answer-link" onclick="toggleAnswer(2)">Answer</span>
+    <textarea id="answer2" readonly>
+#include <iostream>
+using namespace std;
+
+class Vehicle {
+public:
+    virtual void drive() {
+        cout << "Driving a vehicle" << endl;
+    }
+};
+
+class Car : public Vehicle {
+public:
+    void drive() override {
+        cout << "Repairing a car" << endl;
+    }
+};
+
+int main() {
+    Vehicle v;
+    Car c;
+
+    v.drive();
+    c.drive();
+
+    return 0;
+}
+
+Output:
+
+Driving a vehicle
+Repairing a car
+    </textarea>
+  </li>
+
+  <li>3.Write a C++ program to create a class called Shape with a method called getArea(). Create a derived class called Rectangle that overrides the getArea() method to calculate the area of a rectangle.<br>
+    <span class="answer-link" onclick="toggleAnswer(3)">Answer</span>
+    <textarea id="answer3" readonly>
+
+#include <iostream>
+using namespace std;
+
+class Shape {
+public:
+    virtual double getArea() {
+        return 0;
+    }
+};
+
+class Rectangle : public Shape {
+private:
+    double length, width;
+public:
+    Rectangle(double l, double w) : length(l), width(w) {}
+    double getArea() override {
+        return length * width;
+    }
+};
+
+int main() {
+    Rectangle r(5, 3);
+    cout << "Area of rectangle: " << r.getArea() << endl;
+    return 0;
+}
+
+Output:
+
+Area of rectangle: 15
+    </textarea>
+  </li>
+
+  <li>4.Write a C++ program to create a class called Employee with methods called work() and getSalary(). Create a derived class called HRManager that overrides the work() method and adds a new method called addEmployee().<br>
+    <span class="answer-link" onclick="toggleAnswer(4)">Answer</span>
+    <textarea id="answer4" readonly>
+#include <iostream>
+using namespace std;
+
+class Employee {
+public:
+    virtual void work() {
+        cout << "Employee is working" << endl;
+    }
+    double getSalary() {
+        return 5000; // Example fixed salary
+    }
+};
+
+class HRManager : public Employee {
+public:
+    void work() override {
+        cout << "Managing HR tasks" << endl;
+    }
+    void addEmployee() {
+        cout << "Adding a new employee" << endl;
+    }
+};
+
+int main() {
+    HRManager hr;
+    hr.work();
+    hr.addEmployee();
+    cout << "Salary: $" << hr.getSalary() << endl;
+    return 0;
+}
+
+Output:
+
+Managing HR tasks
+Adding a new employee
+Salary: $5000
+
+    </textarea>
+  </li>
+
+  <li>5.Write a C++ program to create a class known as "BankAccount" with methods called deposit() and withdraw(). Create a derived class called SavingsAccount that overrides the withdraw() method to prevent withdrawals if the account balance falls below one hundred.<br>
+    <span class="answer-link" onclick="toggleAnswer(5)">Answer</span>
+    <textarea id="answer5" readonly>
+#include <iostream>
+using namespace std;
+
+class BankAccount {
+protected:
+    double balance;
+public:
+    BankAccount(double b) : balance(b) {}
+    void deposit(double amount) {
+        balance += amount;
+        cout << "Deposited: $" << amount << endl;
+    }
+    virtual void withdraw(double amount) {
+        balance -= amount;
+        cout << "Withdrew: $" << amount << endl;
+    }
+    double getBalance() {
+        return balance;
+    }
+};
+
+class SavingsAccount : public BankAccount {
+public:
+    SavingsAccount(double b) : BankAccount(b) {}
+    void withdraw(double amount) override {
+        if(balance - amount < 100) {
+            cout << "Cannot withdraw! Minimum balance must be $100" << endl;
+        } else {
+            balance -= amount;
+            cout << "Withdrew: $" << amount << endl;
+        }
+    }
+};
+
+int main() {
+    SavingsAccount sa(500);
+    sa.deposit(200);
+    sa.withdraw(550); // Should fail
+    sa.withdraw(400); // Should succeed
+    cout << "Balance: $" << sa.getBalance() << endl;
+    return 0;
+}
+
+Output:
+
+Deposited: $200
+Cannot withdraw! Minimum balance must be $100
+Withdrew: $400
+Balance: $300
+    </textarea>
+  </li>
+
+  <li>6. Write a C++ program to create a class called Animal with a method named move(). Create a derived class called Cheetah that overrides the move() method to run.<br>
+    <span class="answer-link" onclick="toggleAnswer(6)">Answer</span>
+    <textarea id="answer6" readonly>
+
+#include <iostream>
+using namespace std;
+
+class Animal {
+public:
+    virtual void move() {
+        cout << "Animal moves" << endl;
+    }
+};
+
+class Cheetah : public Animal {
+public:
+    void move() override {
+        cout << "Cheetah runs fast" << endl;
+    }
+};
+
+int main() {
+    Animal a;
+    Cheetah c;
+
+    a.move();
+    c.move();
+
+    return 0;
+}
+
+Output:
+
+Animal moves
+Cheetah runs fast
+    </textarea>
+  </li>
+
+  <li>7. Write a C++ program to create a class known as Person with methods called getFirstName() and getLastName(). Create a derived class called Employee that adds a new method named getEmployeeId() and overrides the getLastName() method to include the employee's job title<br>
+    <span class="answer-link" onclick="toggleAnswer(7)">Answer</span>
+    <textarea id="answer7" readonly>
+#include <iostream>
+using namespace std;
+
+class Person {
+protected:
+    string firstName;
+    string lastName;
+public:
+    Person(string f, string l) : firstName(f), lastName(l) {}
+    string getFirstName() { return firstName; }
+    virtual string getLastName() { return lastName; }
+};
+
+class Employee : public Person {
+private:
+    int employeeId;
+    string jobTitle;
+public:
+    Employee(string f, string l, int id, string job) : Person(f,l), employeeId(id), jobTitle(job) {}
+    string getLastName() override {
+        return lastName + " (" + jobTitle + ")";
+    }
+    int getEmployeeId() { return employeeId; }
+};
+
+int main() {
+    Employee e("John", "Doe", 101, "Manager");
+    cout << "First Name: " << e.getFirstName() << endl;
+    cout << "Last Name: " << e.getLastName() << endl;
+    cout << "Employee ID: " << e.getEmployeeId() << endl;
+    return 0;
+}
+
+Output:
+
+First Name: John
+Last Name: Doe (Manager)
+Employee ID: 101
+    </textarea>
+  </li>
+
+  <li>8. Write a C++ program to create a class called Shape with methods called getPerimeter() and getArea(). Create a derived class called Circle that overrides the getPerimeter() and getArea() methods to calculate the area and perimeter of a circle.<br>
+    <span class="answer-link" onclick="toggleAnswer(8)">Answer</span>
+    <textarea id="answer8" readonly>
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+class Shape {
+public:
+    virtual double getArea() { return 0; }
+    virtual double getPerimeter() { return 0; }
+};
+
+class Circle : public Shape {
+private:
+    double radius;
+public:
+    Circle(double r) : radius(r) {}
+    double getArea() override {
+        return M_PI * radius * radius;
+    }
+    double getPerimeter() override {
+        return 2 * M_PI * radius;
+    }
+};
+
+int main() {
+    Circle c(3);
+    cout << "Area: " << c.getArea() << endl;
+    cout << "Perimeter: " << c.getPerimeter() << endl;
+    return 0;
+}
+
+Output:
+
+Area: 28.2743
+Perimeter: 18.8496
+    </textarea>
+  </li>
+
+  <li>9. Write a C++ program to create a vehicle class hierarchy. The base class should be Vehicle, with derived classes Truck, Car and Motorcycle. Each derived class should have properties such as make, model, year, and fuel type. Implement methods for calculating fuel efficiency, distance traveled, and maximum speed.<br>
+    <span class="answer-link" onclick="toggleAnswer(9)">Answer</span>
+    <textarea id="answer9" readonly>
+#include <iostream>
+using namespace std;
+
+class Vehicle {
+public:
+    string make, model, fuelType;
+    int year;
+    Vehicle(string mk, string md, int y, string fuel) : make(mk), model(md), year(y), fuelType(fuel) {}
+    virtual double fuelEfficiency() = 0; // abstract
+    virtual double maxSpeed() = 0;
+    virtual double distanceTraveled(double hours) = 0;
+};
+
+class Car : public Vehicle {
+public:
+    Car(string mk, string md, int y, string fuel) : Vehicle(mk, md, y, fuel) {}
+    double fuelEfficiency() override { return 15; } // km/l
+    double maxSpeed() override { return 180; }
+    double distanceTraveled(double hours) override { return maxSpeed() * hours; }
+};
+
+class Truck : public Vehicle {
+public:
+    Truck(string mk, string md, int y, string fuel) : Vehicle(mk, md, y, fuel) {}
+    double fuelEfficiency() override { return 8; }
+    double maxSpeed() override { return 120; }
+    double distanceTraveled(double hours) override { return maxSpeed() * hours; }
+};
+
+class Motorcycle : public Vehicle {
+public:
+    Motorcycle(string mk, string md, int y, string fuel) : Vehicle(mk, md, y, fuel) {}
+    double fuelEfficiency() override { return 25; }
+    double maxSpeed() override { return 160; }
+    double distanceTraveled(double hours) override { return maxSpeed() * hours; }
+};
+
+int main() {
+    Car c("Toyota", "Corolla", 2020, "Petrol");
+    Truck t("Volvo", "FH", 2018, "Diesel");
+    Motorcycle m("Yamaha", "R1", 2021, "Petrol");
+
+    cout << "Car distance in 2h: " << c.distanceTraveled(2) << " km" << endl;
+    cout << "Truck max speed: " << t.maxSpeed() << " km/h" << endl;
+    cout << "Motorcycle fuel efficiency: " << m.fuelEfficiency() << " km/l" << endl;
+
+    return 0;
+}
+
+Output:
+
+Car distance in 2h: 360 km
+Truck max speed: 120 km/h
+Motorcycle fuel efficiency: 25 km/l
+    </textarea>
+  </li>
+
+  <li>10.Write a C++ program that creates a class hierarchy for employees of a company. The base class should be Employee, with derived classes Manager, Developer, and Programmer. Each derived class should have properties such as name, address, salary, and job title. Implement methods for calculating bonuses, generating performance reports, and managing projects.<br>
+    <span class="answer-link" onclick="toggleAnswer(10)">Answer</span>
+    <textarea id="answer10" readonly>
+        #include <iostream>
+using namespace std;
+
+class Employee {
+protected:
+    string name, address, jobTitle;
+    double salary;
+public:
+    Employee(string n, string a, double s, string job) : name(n), address(a), salary(s), jobTitle(job) {}
+    virtual double calculateBonus() { return salary * 0.1; }
+    virtual void generateReport() { cout << name << " report" << endl; }
+};
+
+class Manager : public Employee {
+public:
+    Manager(string n, string a, double s) : Employee(n, a, s, "Manager") {}
+    void generateReport() override { cout << "Manager " << name << " performance report" << endl; }
+};
+
+class Developer : public Employee {
+public:
+    Developer(string n, string a, double s) : Employee(n, a, s, "Developer") {}
+    void generateReport() override { cout << "Developer " << name << " project report" << endl; }
+};
+
+class Programmer : public Employee {
+public:
+    Programmer(string n, string a, double s) : Employee(n, a, s, "Programmer") {}
+    void generateReport() override { cout << "Programmer " << name << " coding report" << endl; }
+};
+
+int main() {
+    Manager m("Alice", "NY", 8000);
+    Developer d("Bob", "LA", 6000);
+    Programmer p("Charlie", "TX", 5000);
+
+    m.generateReport();
+    d.generateReport();
+    p.generateReport();
+
+    cout << "Manager bonus: $" << m.calculateBonus() << endl;
+    cout << "Developer bonus: $" << d.calculateBonus() << endl;
+    cout << "Programmer bonus: $" << p.calculateBonus() << endl;
+
+    return 0;
+}
+
+Output:
+
+Manager Alice performance report
+Developer Bob project report
+Programmer Charlie coding report
+Manager bonus: $800
+Developer bonus: $600
+Programmer bonus: $500
+
+    </textarea>
+  </li>
+  </ol>
+
+
+<div class="back-home">
+  <button onclick="goHome()">⬅ Main Menu</button>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const textarea = document.getElementById("answer" + id);
+  textarea.style.display = textarea.style.display === "block" ? "none" : "block";
+}
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+</body>
+</html>
+

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ Language Topics</title>
+  <body>
+
+  <header>C++ Language Topics</header>
+
+  <div class="container">
+    <a href="arrays.html" class="card">Single Dimension Arrays</a><br>
+    <a href="functions.html" class="card">Functions</a><br>
+    <a href="strings.html" class="card">Strings</a><br>
+    <a href="multi_arrays.html" class="card">Multi-Dimension Arrays</a><br>
+    <a href="basic.html" class="card">BASIC PROGRAMING CONSTRUCTS</a><br>
+    <a href="inheritance.html" class="card">INHERITANCE</a><br>
+    <a href="data_conversion.html" class="card">data_conversion</a><br>
+     <a href="object_oriented_programing.html" class="card">OBJECT ORIENTED PROGRAMING</a><br>
+    <a href="operator_overloading.html" class="card">OPERATOR OVERLOADING</a><br>
+    <a href="virtual_functions.html" class="card">VIRTUAL FUNCTIONS</a><br>
+    <a href="file_handling.html" class="card">FILE HANDLING</a><br>  
+  </div>
+</body>
+  
+  -----------------------------------------------------------------------------------------
+<style >
+
+    header {
+  background-color: #003a86;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.intro {
+  background-color: #e0f3ff;
+  padding: 20px;
+  margin: 20px auto;
+  text-align: center;
+  width: 80%;
+  border-radius: 30px;
+  border: 1px solid red;
+}
+
+.intro h1 {
+  margin: 0;
+  color: blue;
+  font-size: 40px;
+}
+
+.intro p {
+  color: blue;
+  font-size: 20px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #003a86;
+  border-radius: 10px;
+  width: 220px;
+  margin: 15px;
+  padding: 15px;
+  text-align: center;
+  color: #003a86;
+  font-weight: bold;
+}
+ 
+
+</style>
+----------------------------------------------------------------------------------------------------------------------------
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ LANGUAGE - File handling</title>
+<style>
+body {
+  margin: 40px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+    background-image: url("11.jpg");
+  
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+h1 {
+  text-align: center;
+  color: #00f7ff;
+  font-weight: 800;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+ol {
+width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.253);
+    border-radius: 12px;
+}
+li {
+  margin-bottom: 30px;
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: #000000;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 10px;
+  border-radius: 6px;
+}
+.answer-link {
+  color: #398fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 8px;
+  text-decoration: none;
+}
+.answer-link:hover {
+  text-decoration: underline;
+}
+textarea {
+  width: 100%;
+  height: 320px;
+  display: none;
+  background-color: #fffcfc;
+  color: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 1em;
+  padding: 10px;
+}
+.back-home {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+.back-home button {
+  background-color: #01fff2;
+  color: #000;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1em;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.back-home button:hover {
+  background-color: #0076fd;
+}
+</style>
+</head>
+
+<body>
+<h1>C++ LANGUAGE - File handling</h1>
+
+<ol>
+  <li>1. Write a C++ program to create a new text file and write some text into it. <br>
+    <span class="answer-link" onclick="toggleAnswer(1)">Answer</span>
+    <textarea id="answer1" readonly>
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ofstream file("file.txt");
+
+    file << "Hello, this is a sample text file.\n";
+    file << "File handling in C++.";
+
+    file.close();
+    cout << "File created and data written successfully.\n";
+    return 0;
+}
+
+Output:
+
+File created and data written successfully.
+    </textarea>
+  </li>
+
+  <li>2.Write a C++ program to open an existing text file and display its contents on the console. <br>
+    <span class="answer-link" onclick="toggleAnswer(2)">Answer</span>
+    <textarea id="answer2" readonly>
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream file("file.txt");
+    string line;
+
+    while(getline(file, line)) {
+        cout << line << endl;
+    }
+
+    file.close();
+    return 0;
+}
+
+Output:
+
+Hello, this is a sample text file.
+File handling in C++.
+    </textarea>
+  </li>
+
+  <li>3.Write a C++ program to count the number of lines in a text file.<br>
+    <span class="answer-link" onclick="toggleAnswer(3)">Answer</span>
+    <textarea id="answer3" readonly>
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream file("file.txt");
+    string line;
+    int count = 0;
+
+    while(getline(file, line))
+        count++;
+
+    cout << "Total lines: " << count;
+    return 0;
+}
+
+Output:
+
+Total lines: 2
+    </textarea>
+  </li>
+
+  <li>4.Write a C++ program to count the number of words in a text file.<br>
+    <span class="answer-link" onclick="toggleAnswer(4)">Answer</span>
+    <textarea id="answer4" readonly>
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream file("file.txt");
+    string word;
+    int count = 0;
+
+    while(file >> word)
+        count++;
+
+    cout << "Total words: " << count;
+    return 0;
+}
+
+Output:
+
+Total words: 10
+    </textarea>
+  </li>
+
+  <li>5.Write a C++ program to copy the contents of one text file to another.<br>
+    <span class="answer-link" onclick="toggleAnswer(5)">Answer</span>
+    <textarea id="answer5" readonly>
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream src("file.txt");
+    ofstream dest("copy.txt");
+    string line;
+
+    while(getline(src, line))
+        dest << line << endl;
+
+    cout << "File copied successfully.\n";
+    return 0;
+}
+
+Output:
+
+File copied successfully.
+    </textarea>
+  </li>
+
+  <li>6.Write a C++ program to find and replace a specific word in a text file.<br>
+    <span class="answer-link" onclick="toggleAnswer(6)">Answer</span>
+    <textarea id="answer6" readonly>
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream file("file.txt");
+    ofstream temp("temp.txt");
+    string word;
+
+    while(file >> word) {
+        if(word == "sample")
+            word = "example";
+        temp << word << " ";
+    }
+
+    cout << "Word replaced.\n";
+    return 0;
+}
+
+Output:
+
+Word replaced.
+
+    </textarea>
+  </li>
+
+  <li>7.Write a C++ program to append new data to an existing text file.<br>
+    <span class="answer-link" onclick="toggleAnswer(7)">Answer</span>
+    <textarea id="answer7" readonly>
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream file("file.txt");
+    ofstream temp("temp.txt");
+    string word;
+
+    while(file >> word) {
+        if(word == "sample")
+            word = "example";
+        temp << word << " ";
+    }
+
+    cout << "Word replaced.\n";
+    return 0;
+}
+
+Output:
+
+Word replaced.
+    </textarea>
+  </li>
+
+  <li>8.Write a C++ program to sort the lines of a text file in alphabetical order.<br>
+    <span class="answer-link" onclick="toggleAnswer(8)">Answer</span>
+    <textarea id="answer8" readonly>
+#include <iostream>
+#include <fstream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    ifstream file("file.txt");
+    vector<string> lines;
+    string line;
+
+    while(getline(file, line))
+        lines.push_back(line);
+
+    sort(lines.begin(), lines.end());
+
+    for(string l : lines)
+        cout << l << endl;
+
+    return 0;
+}
+
+Output (example):
+
+File handling in C++.
+Hello, this is a sample text file.
+
+    </textarea>
+  </li>
+
+  <li>9.Write a C++ program to sort the lines of a text file in alphabetical order.<br>
+    <span class="answer-link" onclick="toggleAnswer(9)">Answer</span>
+    <textarea id="answer9" readonly>
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream f1("file.txt"), f2("copy.txt");
+    ofstream out("merged.txt");
+    string line;
+
+    while(getline(f1, line))
+        out << line << endl;
+
+    while(getline(f2, line))
+        out << line << endl;
+
+    cout << "Files merged.\n";
+    return 0;
+}
+
+Output:
+
+Files merged.
+    </textarea>
+  </li>
+
+  <li>10. Write a C++ program to split a large text file into smaller files of equal size.<br>
+    <span class="answer-link" onclick="toggleAnswer(10)">Answer</span>
+    <textarea id="answer10" readonly>
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream file("file.txt");
+    ofstream f1("part1.txt"), f2("part2.txt");
+    string line;
+    int count = 0;
+
+    while(getline(file, line)) {
+        if(count % 2 == 0)
+            f1 << line << endl;
+        else
+            f2 << line << endl;
+        count++;
+    }
+
+    cout << "File split into two parts.\n";
+    return 0;
+}
+
+Output:
+
+File split into two parts.
+    </textarea>
+  </li>
+
+  <li>11.Write a C++ program to search for a specific string in a text file and display its line number(s).<br>
+    <span class="answer-link" onclick="toggleAnswer(11)">Answer</span>
+    <textarea id="answer11" readonly>
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream file("file.txt");
+    string line, search = "file";
+    int lineNo = 1;
+
+    while(getline(file, line)) {
+        if(line.find(search) != string::npos)
+            cout << "Found at line: " << lineNo << endl;
+        lineNo++;
+    }
+    return 0;
+}
+
+Output:
+
+Found at line: 1
+    </textarea>
+  </li>
+
+  <li>12.Write a C++ program to encrypt the contents of a text file using a simple encryption algorithm.<br>
+    <span class="answer-link" onclick="toggleAnswer(12)">Answer</span>
+    <textarea id="answer12" readonly>
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream file("file.txt");
+    ofstream enc("enc.txt");
+    char ch;
+
+    while(file.get(ch)) {
+        enc << char(ch + 3);
+    }
+
+    cout << "File encrypted.\n";
+    return 0;
+}
+
+Output:
+
+File encrypted.
+
+    </textarea>
+  </li>
+
+  <li>13.Write a C++ program to decrypt the contents of a text file encrypted using the above algorithm.<br>
+    <span class="answer-link" onclick="toggleAnswer(13)">Answer</span>
+    <textarea id="answer13" readonly>
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream file("enc.txt");
+    ofstream dec("dec.txt");
+    char ch;
+
+    while(file.get(ch)) {
+        dec << char(ch - 3);
+    }
+
+    cout << "File decrypted.\n";
+    return 0;
+}
+
+Output:
+
+File decrypted.
+    </textarea>
+  </li>
+
+<li>14. Write a C++ program to calculate the average of numbers stored in a file.<br>
+    <span class="answer-link" onclick="toggleAnswer(14)">Answer</span>
+    <textarea id="answer14" readonly>
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream file("data.csv");
+    string line;
+
+    while(getline(file, line)) {
+        for(char &c : line)
+            if(c == ',') c = '\t';
+        cout << line << endl;
+    }
+    return 0;
+}
+
+Output (example):
+
+Name    Age    Marks
+John    20     85
+
+    </textarea>
+  </li>
+
+
+  <li>15.Write a C++ program to calculate the average of numbers stored in a file. <br>
+    <span class="answer-link" onclick="toggleAnswer(15)">Answer</span>
+    <textarea id="answer15" readonly>
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream file("data.csv");
+    string line;
+
+    while(getline(file, line)) {
+        for(char &c : line)
+            if(c == ',') c = '\t';
+        cout << line << endl;
+    }
+    return 0;
+}
+
+Output (example):
+
+Name    Age    Marks
+John    20     85
+
+
+    </textarea>
+  </li>
+
+  <li>16.Write a C++ program to store the information of 10 Students having roll no , name, marks, mobileno properties, get() and set() member functions as binary file with following options 1. Insert Record 2. Delete Record 3. Update Record (based on roll no) 4. Search Record (based on roll no) 5. Clone the file 6. Exit. <br>
+    <span class="answer-link" onclick="toggleAnswer(16)">Answer</span>
+    <textarea id="answer16" readonly>
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+class Student {
+    int roll;
+    char name[20];
+    float marks;
+    char mobile[15];
+
+public:
+    void get() {
+        cout << "Enter Roll, Name, Marks, Mobile: ";
+        cin >> roll >> name >> marks >> mobile;
+    }
+
+    void display() {
+        cout << roll << " " << name << " " << marks << " " << mobile << endl;
+    }
+
+    int getRoll() { return roll; }
+};
+
+int main() {
+    fstream file("student.dat", ios::binary | ios::out);
+
+    Student s;
+    for(int i=0;i<2;i++) {
+        s.get();
+        file.write((char*)&s, sizeof(s));
+    }
+
+    file.close();
+
+    ifstream in("student.dat", ios::binary);
+    while(in.read((char*)&s, sizeof(s))) {
+        s.display();
+    }
+
+    return 0;
+}
+
+Sample Output:
+
+Enter Roll, Name, Marks, Mobile: 1 John 85 9999999999
+Enter Roll, Name, Marks, Mobile: 2 Alice 90 8888888888
+1 John 85 9999999999
+2 Alice 90 8888888888
+
+    </textarea>
+  </li>
+    </ol>
+
+
+<div class="back-home">
+  <button onclick="goHome()">⬅ Main Menu</button>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const textarea = document.getElementById("answer" + id);
+  textarea.style.display = textarea.style.display === "block" ? "none" : "block";
+}
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+</body>
+</html>

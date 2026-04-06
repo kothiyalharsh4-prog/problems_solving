@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ Language Topics</title>
+  <body>
+
+  <header>C++ Language Topics</header>
+
+  <div class="container">
+    <a href="arrays.html" class="card">Single Dimension Arrays</a><br>
+    <a href="functions.html" class="card">Functions</a><br>
+    <a href="strings.html" class="card">Strings</a><br>
+    <a href="multi_arrays.html" class="card">Multi-Dimension Arrays</a><br>
+    <a href="basic.html" class="card">BASIC PROGRAMING CONSTRUCTS</a><br>
+    <a href="inheritance.html" class="card">INHERITANCE</a><br>
+    <a href="data_conversion.html" class="card">data_conversion</a><br>
+     <a href="object_oriented_programing.html" class="card">OBJECT ORIENTED PROGRAMING</a><br>
+    <a href="operator_overloading.html" class="card">OPERATOR OVERLOADING</a><br>
+    <a href="virtual_functions.html" class="card">VIRTUAL FUNCTIONS</a><br>
+    <a href="file_handling.html" class="card">FILE HANDLING</a><br>  
+  </div>
+</body>
+  
+  -----------------------------------------------------------------------------------------
+<style >
+
+    header {
+  background-color: #003a86;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.intro {
+  background-color: #e0f3ff;
+  padding: 20px;
+  margin: 20px auto;
+  text-align: center;
+  width: 80%;
+  border-radius: 30px;
+  border: 1px solid red;
+}
+
+.intro h1 {
+  margin: 0;
+  color: blue;
+  font-size: 40px;
+}
+
+.intro p {
+  color: blue;
+  font-size: 20px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #003a86;
+  border-radius: 10px;
+  width: 220px;
+  margin: 15px;
+  padding: 15px;
+  text-align: center;
+  color: #003a86;
+  font-weight: bold;
+}
+ 
+
+</style>
+----------------------------------------------------------------------------------------------------------------------------
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ LANGUAGE - Mutliple Dimensional Array Programs</title>
+<style>
+body {
+  margin: 40px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+    background-image: url("11.jpg");
+
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+h1 {
+  text-align: center;
+  color: #00f7ff;
+  font-weight: 800;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+ol {
+width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.253);
+    border-radius: 12px;
+}
+li {
+  margin-bottom: 30px;
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: #000000;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 10px;
+  border-radius: 6px;
+}
+.answer-link {
+  color: #398fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 8px;
+  text-decoration: none;
+}
+.answer-link:hover {
+  text-decoration: underline;
+}
+textarea {
+  width: 100%;
+  height: 320px;
+  display: none;
+  background-color: #fffcfc;
+  color: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 1em;
+  padding: 10px;
+}
+.back-home {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+.back-home button {
+  background-color: #01fff2;
+  color: #000;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1em;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.back-home button:hover {
+  background-color: #0076fd;
+}
+</style>
+</head>
+
+<body>
+<h1>C++ LANGUAGE - Multiple Dimensional Array Practice Programs</h1>
+
+<ol>
+  <li>1. Enter the Matrix of rows and columns entered by the user and print in matrix format <br>
+    <span class="answer-link" onclick="toggleAnswer(1)">Answer</span>
+    <textarea id="answer1" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    cout << "Enter number of rows and columns: ";
+    cin >> rows >> cols;
+
+    int matrix[10][10]; // Assuming max size 10x10
+    cout << "Enter matrix elements:\n";
+    for(int i = 0; i < rows; i++)
+        for(int j = 0; j < cols; j++)
+            cin >> matrix[i][j];
+
+    cout << "Matrix:\n";
+    for(int i = 0; i < rows; i++) {
+        for(int j = 0; j < cols; j++)
+            cout << matrix[i][j] << " ";
+        cout << endl;
+    }
+    return 0;
+}
+
+
+Input:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+
+Output:
+
+Matrix:
+1 2 3 
+4 5 6 
+7 8 9 
+
+
+    </textarea>
+  </li>
+
+  <li>2.Program to Add Two Matrices .<br>
+    <span class="answer-link" onclick="toggleAnswer(2)">Answer</span>
+    <textarea id="answer2" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    cout << "Enter number of rows and columns: ";
+    cin >> rows >> cols;
+
+    int a[10][10], b[10][10], sum[10][10];
+
+    cout << "Enter first matrix:\n";
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            cin >> a[i][j];
+
+    cout << "Enter second matrix:\n";
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            cin >> b[i][j];
+
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            sum[i][j] = a[i][j] + b[i][j];
+
+    cout << "Sum of matrices:\n";
+    for(int i=0;i<rows;i++){
+        for(int j=0;j<cols;j++)
+            cout << sum[i][j] << " ";
+        cout << endl;
+    }
+    return 0;
+}
+
+Input:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+9 8 7
+6 5 4
+3 2 1
+
+Output:
+
+Sum of matrices:
+10 10 10 
+10 10 10 
+10 10 10 
+    </textarea>
+  </li>
+
+  <li>3. Program to Multiply Two Matrices.<br>
+    <span class="answer-link" onclick="toggleAnswer(3)">Answer</span>
+    <textarea id="answer3" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int r1, c1, r2, c2;
+    cout << "Enter rows and columns of first matrix: ";
+    cin >> r1 >> c1;
+    cout << "Enter rows and columns of second matrix: ";
+    cin >> r2 >> c2;
+
+    if(c1 != r2){
+        cout << "Matrix multiplication not possible!";
+        return 0;
+    }
+
+    int a[10][10], b[10][10], result[10][10] = {0};
+
+    cout << "Enter first matrix:\n";
+    for(int i=0;i<r1;i++)
+        for(int j=0;j<c1;j++)
+            cin >> a[i][j];
+
+    cout << "Enter second matrix:\n";
+    for(int i=0;i<r2;i++)
+        for(int j=0;j<c2;j++)
+            cin >> b[i][j];
+
+    for(int i=0;i<r1;i++)
+        for(int j=0;j<c2;j++)
+            for(int k=0;k<c1;k++)
+                result[i][j] += a[i][k] * b[k][j];
+
+    cout << "Product of matrices:\n";
+    for(int i=0;i<r1;i++){
+        for(int j=0;j<c2;j++)
+            cout << result[i][j] << " ";
+        cout << endl;
+    }
+    return 0;
+}
+
+Input:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+9 8 7
+6 5 4
+3 2 1
+
+Output:
+
+Product of matrices:
+30 24 18 
+84 69 54 
+138 114 90 
+    </textarea>
+  </li>
+
+  <li>4.Program to subtract the two matrices.<br>
+    <span class="answer-link" onclick="toggleAnswer(4)">Answer</span>
+    <textarea id="answer4" readonly>
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    cout << "Enter number of rows and columns: ";
+    cin >> rows >> cols;
+
+    int a[10][10], b[10][10], diff[10][10];
+
+    cout << "Enter first matrix:\n";
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            cin >> a[i][j];
+
+    cout << "Enter second matrix:\n";
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            cin >> b[i][j];
+
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            diff[i][j] = a[i][j] - b[i][j];
+
+    cout << "Difference of matrices:\n";
+    for(int i=0;i<rows;i++){
+        for(int j=0;j<cols;j++)
+            cout << diff[i][j] << " ";
+        cout << endl;
+    }
+    return 0;
+}
+
+Input:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+9 8 7
+6 5 4
+3 2 1
+
+Output:
+
+Difference of matrices:
+-8 -6 -4 
+-2 0 2 
+4 6 8 
+    </textarea>
+  </li>
+
+  <li>5. Program to determine whether two matrices are equal.<br>
+    <span class="answer-link" onclick="toggleAnswer(5)">Answer</span>
+    <textarea id="answer5" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    cout << "Enter number of rows and columns: ";
+    cin >> rows >> cols;
+
+    int a[10][10], b[10][10];
+    cout << "Enter first matrix:\n";
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            cin >> a[i][j];
+
+    cout << "Enter second matrix:\n";
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            cin >> b[i][j];
+
+    bool equal = true;
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            if(a[i][j] != b[i][j])
+                equal = false;
+
+    if(equal) cout << "Matrices are equal.\n";
+    else cout << "Matrices are not equal.\n";
+
+    return 0;
+}
+Input:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+1 2 3
+4 5 6
+7 8 9
+
+Output:
+
+Matrices are equal.
+
+    </textarea>
+  </li>
+
+  <li>6.Program to display the lower triangular matrix <br>
+    <span class="answer-link" onclick="toggleAnswer(6)">Answer</span>
+    <textarea id="answer6" readonly>
+
+ #include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    cout << "Enter number of rows and columns: ";
+    cin >> rows >> cols;
+
+    int a[10][10];
+    cout << "Enter matrix:\n";
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            cin >> a[i][j];
+
+    cout << "Lower triangular matrix:\n";
+    for(int i=0;i<rows;i++){
+        for(int j=0;j<cols;j++){
+            if(i>=j) cout << a[i][j] << " ";
+            else cout << "0 ";
+        }
+        cout << endl;
+    }
+    return 0;
+}
+
+Input:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+
+Output:
+
+Lower triangular matrix:
+1 0 0 
+4 5 0 
+7 8 9 
+    </textarea>
+  </li>
+
+  <li>7. Program to display the upper triangular matrix.<br>
+    <span class="answer-link" onclick="toggleAnswer(7)">Answer</span>
+    <textarea id="answer7" readonly>
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    cout << "Enter number of rows and columns: ";
+    cin >> rows >> cols;
+
+    int a[10][10];
+    cout << "Enter matrix:\n";
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            cin >> a[i][j];
+
+    cout << "Upper triangular matrix:\n";
+    for(int i=0;i<rows;i++){
+        for(int j=0;j<cols;j++){
+            if(j>=i) cout << a[i][j] << " ";
+            else cout << "0 ";
+        }
+        cout << endl;
+    }
+    return 0;
+}
+
+Input:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+
+Output:
+
+Upper triangular matrix:
+1 2 3 
+0 5 6 
+0 0 9 
+    </textarea>
+  </li>
+
+  <li>8.Program to find the frequency of odd & even numbers in the given matrix .<br>
+    <span class="answer-link" onclick="toggleAnswer(8)">Answer</span>
+    <textarea id="answer8" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    cout << "Enter number of rows and columns: ";
+    cin >> rows >> cols;
+
+    int a[10][10];
+    cout << "Enter matrix:\n";
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            cin >> a[i][j];
+
+    int odd=0, even=0;
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++){
+            if(a[i][j]%2==0) even++;
+            else odd++;
+        }
+
+    cout << "Even numbers: " << even << endl;
+    cout << "Odd numbers: " << odd << endl;
+
+    return 0;
+}
+
+Input:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+
+Output:
+
+Even numbers: 4
+Odd numbers: 5
+
+    </textarea>
+  </li>
+
+  <li>9.Program to find the sum of each row and each column of a matrix .<br>
+    <span class="answer-link" onclick="toggleAnswer(9)">Answer</span>
+    <textarea id="answer9" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    cout << "Enter number of rows and columns: ";
+    cin >> rows >> cols;
+
+    int a[10][10];
+    cout << "Enter matrix:\n";
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            cin >> a[i][j];
+
+    for(int i=0;i<rows;i++){
+        int sumRow=0;
+        for(int j=0;j<cols;j++) sumRow+=a[i][j];
+        cout << "Sum of row " << i+1 << ": " << sumRow << endl;
+    }
+
+    for(int j=0;j<cols;j++){
+        int sumCol=0;
+        for(int i=0;i<rows;i++) sumCol+=a[i][j];
+        cout << "Sum of column " << j+1 << ": " << sumCol << endl;
+    }
+
+    return 0;
+}
+
+Input:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+
+Output:
+
+Sum of row 1: 6
+Sum of row 2: 15
+Sum of row 3: 24
+Sum of column 1: 12
+Sum of column 2: 15
+Sum of column 3: 18
+    </textarea>
+  </li>
+
+  <li>10.Program to determine whether a given matrix is an identity matrix .<br>
+    <span class="answer-link" onclick="toggleAnswer(10)">Answer</span>
+    <textarea id="answer10" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter size of square matrix: ";
+    cin >> n;
+
+    int a[10][10];
+    cout << "Enter matrix:\n";
+    for(int i=0;i<n;i++)
+        for(int j=0;j<n;j++)
+            cin >> a[i][j];
+
+    bool isIdentity=true;
+    for(int i=0;i<n;i++)
+        for(int j=0;j<n;j++){
+            if(i==j && a[i][j]!=1) isIdentity=false;
+            if(i!=j && a[i][j]!=0) isIdentity=false;
+        }
+
+    if(isIdentity) cout << "Matrix is an identity matrix.\n";
+    else cout << "Matrix is not an identity matrix.\n";
+
+    return 0;
+}
+
+    Input (identity example):
+
+3
+1 0 0
+0 1 0
+0 0 1
+
+Output:
+
+Matrix is an identity matrix.
+    </textarea>
+  </li>
+
+  <li>11.Program to Transpose matrix.<br>
+    <span class="answer-link" onclick="toggleAnswer(11)">Answer</span>
+    <textarea id="answer11" readonly>
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    cout << "Enter rows and columns: ";
+    cin >> rows >> cols;
+
+    int a[10][10], t[10][10];
+    cout << "Enter matrix:\n";
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            cin >> a[i][j];
+
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++)
+            t[j][i] = a[i][j];
+
+    cout << "Transpose:\n";
+    for(int i=0;i<cols;i++){
+        for(int j=0;j<rows;j++)
+            cout << t[i][j] << " ";
+        cout << endl;
+    }
+
+    return 0;
+}
+
+Input:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+
+Output:
+
+Transpose:
+1 4 7 
+2 5 8 
+3 6 9 
+    </textarea>
+  </li>
+
+  <li>12.Program to determine whether a given matrix is a sparse matrix.<br>
+    <span class="answer-link" onclick="toggleAnswer(12)">Answer</span>
+    <textarea id="answer12" readonly>
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows, cols;
+    cout << "Enter rows and columns: ";
+    cin >> rows >> cols;
+
+    int a[10][10];
+    int zeroCount=0;
+    cout << "Enter matrix:\n";
+    for(int i=0;i<rows;i++)
+        for(int j=0;j<cols;j++){
+            cin >> a[i][j];
+            if(a[i][j]==0) zeroCount++;
+        }
+
+    if(zeroCount > (rows*cols)/2)
+        cout << "Matrix is sparse.\n";
+    else
+        cout << "Matrix is not sparse.\n";
+
+    return 0;
+}
+
+Input:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+
+Output:
+
+Transpose:
+1 4 7 
+2 5 8 
+3 6 9 
+    </textarea>
+  </li>
+</ol>
+
+
+<div class="back-home">
+  <button onclick="goHome()">⬅ Main Menu</button>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const textarea = document.getElementById("answer" + id);
+  textarea.style.display = textarea.style.display === "block" ? "none" : "block";
+}
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+</body>
+</html>
+

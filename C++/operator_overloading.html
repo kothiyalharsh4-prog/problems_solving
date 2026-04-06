@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ Language Topics</title>
+  <body>
+
+  <header>C++ Language Topics</header>
+
+  <div class="container">
+    <a href="arrays.html" class="card">Single Dimension Arrays</a><br>
+    <a href="functions.html" class="card">Functions</a><br>
+    <a href="strings.html" class="card">Strings</a><br>
+    <a href="multi_arrays.html" class="card">Multi-Dimension Arrays</a><br>
+    <a href="basic.html" class="card">BASIC PROGRAMING CONSTRUCTS</a><br>
+    <a href="inheritance.html" class="card">INHERITANCE</a><br>
+    <a href="data_conversion.html" class="card">data_conversion</a><br>
+     <a href="object_oriented_programing.html" class="card">OBJECT ORIENTED PROGRAMING</a><br>
+    <a href="operator_overloading.html" class="card">OPERATOR OVERLOADING</a><br>
+    <a href="virtual_functions.html" class="card">VIRTUAL FUNCTIONS</a><br>
+    <a href="file_handling.html" class="card">FILE HANDLING</a><br>  
+  </div>
+</body>
+  
+  -----------------------------------------------------------------------------------------
+<style >
+
+    header {
+  background-color: #003a86;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.intro {
+  background-color: #e0f3ff;
+  padding: 20px;
+  margin: 20px auto;
+  text-align: center;
+  width: 80%;
+  border-radius: 30px;
+  border: 1px solid red;
+}
+
+.intro h1 {
+  margin: 0;
+  color: blue;
+  font-size: 40px;
+}
+
+.intro p {
+  color: blue;
+  font-size: 20px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #003a86;
+  border-radius: 10px;
+  width: 220px;
+  margin: 15px;
+  padding: 15px;
+  text-align: center;
+  color: #003a86;
+  font-weight: bold;
+}
+ 
+
+</style>
+----------------------------------------------------------------------------------------------------------------------------
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ LANGUAGE - Operater overloading</title>
+<style>
+body {
+  margin: 40px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+    background-image: url("11.jpg");
+  
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+h1 {
+  text-align: center;
+  color: #00f7ff;
+  font-weight: 800;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+ol {
+width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.253);
+    border-radius: 12px;
+}
+li {
+  margin-bottom: 30px;
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: #000000;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 10px;
+  border-radius: 6px;
+}
+.answer-link {
+  color: #398fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 8px;
+  text-decoration: none;
+}
+.answer-link:hover {
+  text-decoration: underline;
+}
+textarea {
+  width: 100%;
+  height: 320px;
+  display: none;
+  background-color: #fffcfc;
+  color: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 1em;
+  padding: 10px;
+}
+.back-home {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+.back-home button {
+  background-color: #01fff2;
+  color: #000;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1em;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.back-home button:hover {
+  background-color: #0076fd;
+}
+</style>
+</head>
+
+<body>
+<h1>C++ LANGUAGE - Operator overloading </h1>
+
+<ol>
+  <li>1. Define a class Complex to represent complex numbers. Overload the + operator to add two complex numbers. <br>
+    <span class="answer-link" onclick="toggleAnswer(1)">Answer</span>
+    <textarea id="answer1" readonly>
+#include <iostream>
+using namespace std;
+
+class Complex {
+public:
+    int real, imag;
+
+    Complex(int r=0, int i=0) {
+        real = r;
+        imag = i;
+    }
+
+    Complex operator + (Complex c) {
+        return Complex(real + c.real, imag + c.imag);
+    }
+
+    void display() {
+        cout << real << " + " << imag << "i" << endl;
+    }
+};
+
+int main() {
+    Complex c1(2, 3), c2(4, 5);
+    Complex c3 = c1 + c2;
+
+    c3.display();
+    return 0;
+}
+
+Output:
+
+6 + 8i
+    </textarea>
+  </li>
+
+  <li>2. Create a class Fraction to represent fractions. Overload the + operator to add two fractions..<br>
+    <span class="answer-link" onclick="toggleAnswer(2)">Answer</span>
+    <textarea id="answer2" readonly>
+#include <iostream>
+using namespace std;
+
+class Fraction {
+public:
+    int num, den;
+
+    Fraction(int n, int d) {
+        num = n;
+        den = d;
+    }
+
+    Fraction operator + (Fraction f) {
+        int n = num*f.den + f.num*den;
+        int d = den * f.den;
+        return Fraction(n, d);
+    }
+
+    void display() {
+        cout << num << "/" << den << endl;
+    }
+};
+
+int main() {
+    Fraction f1(1, 2), f2(3, 4);
+    Fraction f3 = f1 + f2;
+
+    f3.display();
+    return 0;
+}
+
+Output:
+
+10/8
+    </textarea>
+  </li>
+
+  <li>3.Define a class Matrix to represent matrices. Overload the * operator to multiply two matrices.<br>
+    <span class="answer-link" onclick="toggleAnswer(3)">Answer</span>
+    <textarea id="answer3" readonly>
+#include <iostream>
+using namespace std;
+
+class Matrix {
+public:
+    int a[2][2];
+
+    void input() {
+        for(int i=0;i<2;i++)
+            for(int j=0;j<2;j++)
+                cin >> a[i][j];
+    }
+
+    Matrix operator * (Matrix m) {
+        Matrix result;
+        for(int i=0;i<2;i++)
+            for(int j=0;j<2;j++) {
+                result.a[i][j] = 0;
+                for(int k=0;k<2;k++)
+                    result.a[i][j] += a[i][k] * m.a[k][j];
+            }
+        return result;
+    }
+
+    void display() {
+        for(int i=0;i<2;i++){
+            for(int j=0;j<2;j++)
+                cout << a[i][j] << " ";
+            cout << endl;
+        }
+    }
+};
+
+int main() {
+    Matrix m1, m2, m3;
+
+    cout << "Enter Matrix 1:\n";
+    m1.input();
+    cout << "Enter Matrix 2:\n";
+    m2.input();
+
+    m3 = m1 * m2;
+
+    cout << "Result:\n";
+    m3.display();
+
+    return 0;
+}
+
+Input:
+
+1 2
+3 4
+5 6
+7 8
+
+Output:
+
+Result:
+19 22
+43 50
+
+    </textarea>
+  </li>
+
+  <li>4.mplement a class String to represent strings. Overload the + operator to concatenate two strings.<br>
+    <span class="answer-link" onclick="toggleAnswer(4)">Answer</span>
+    <textarea id="answer4" readonly>
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class MyString {
+public:
+    char str[100];
+
+    MyString() {
+        strcpy(str, "");
+    }
+
+    MyString(char s[]) {
+        strcpy(str, s);
+    }
+
+    MyString operator + (MyString s) {
+        MyString temp;
+        strcpy(temp.str, str);
+        strcat(temp.str, s.str);
+        return temp;
+    }
+
+    void display() {
+        cout << str << endl;
+    }
+};
+
+int main() {
+    MyString s1("Hello "), s2("World");
+    MyString s3 = s1 + s2;
+
+    s3.display();
+    return 0;
+}
+
+Output:
+
+Hello World
+
+
+    </textarea>
+  </li>
+
+  <li>5. Define a class Date to represent dates. Overload the < operator to compare two dates.<br>
+    <span class="answer-link" onclick="toggleAnswer(5)">Answer</span>
+    <textarea id="answer5" readonly>
+#include <iostream>
+using namespace std;
+
+class Date {
+public:
+    int d, m, y;
+
+    Date(int dd, int mm, int yy) {
+        d = dd; m = mm; y = yy;
+    }
+
+    bool operator < (Date dt) {
+        if(y < dt.y) return true;
+        if(y == dt.y && m < dt.m) return true;
+        if(y == dt.y && m == dt.m && d < dt.d) return true;
+        return false;
+    }
+};
+
+int main() {
+    Date d1(10, 5, 2022), d2(15, 6, 2023);
+
+    if(d1 < d2)
+        cout << "Date1 is earlier\n";
+    else
+        cout << "Date2 is earlier\n";
+
+    return 0;
+}
+
+Output:
+
+Date1 is earlier
+
+    </textarea>
+  </li>
+
+  <li>6.Implement a class Money to represent money. Overload the + operator to add two amounts of money. <br>
+    <span class="answer-link" onclick="toggleAnswer(6)">Answer</span>
+    <textarea id="answer6" readonly>
+#include <iostream>
+using namespace std;
+
+class Money {
+public:
+    int rupees, paise;
+
+    Money(int r=0, int p=0) {
+        rupees = r;
+        paise = p;
+    }
+
+    Money operator + (Money m) {
+        Money temp;
+        temp.rupees = rupees + m.rupees;
+        temp.paise = paise + m.paise;
+
+        if(temp.paise >= 100) {
+            temp.rupees += temp.paise / 100;
+            temp.paise %= 100;
+        }
+        return temp;
+    }
+
+    void display() {
+        cout << rupees << " rupees " << paise << " paise" << endl;
+    }
+};
+
+int main() {
+    Money m1(10, 50), m2(5, 75);
+    Money m3 = m1 + m2;
+
+    m3.display();
+    return 0;
+}
+
+Output:
+
+16 rupees 25 paise
+
+    </textarea>
+  </li>
+
+  <li>7. Create a class Rectangle to represent rectangles. Overload the == operator to check if two rectangles are equal.<br>
+    <span class="answer-link" onclick="toggleAnswer(7)">Answer</span>
+    <textarea id="answer7" readonly>
+
+#include <iostream>
+using namespace std;
+
+class Rectangle {
+public:
+    int length, width;
+
+    Rectangle(int l, int w) {
+        length = l;
+        width = w;
+    }
+
+    bool operator == (Rectangle r) {
+        return (length == r.length && width == r.width);
+    }
+};
+
+int main() {
+    Rectangle r1(5, 3), r2(5, 3);
+
+    if(r1 == r2)
+        cout << "Rectangles are equal\n";
+    else
+        cout << "Rectangles are not equal\n";
+
+    return 0;
+}
+
+Output:
+
+Rectangles are equal
+    </textarea>
+  </li>
+
+  <li>8.Define a class Time to represent time. Overload the << operator to display the time in HH:MM format. <br>
+    <span class="answer-link" onclick="toggleAnswer(8)">Answer</span>
+    <textarea id="answer8" readonly>
+#include <iostream>
+using namespace std;
+
+class Time {
+public:
+    int h, m;
+
+    Time(int hh, int mm) {
+        h = hh;
+        m = mm;
+    }
+
+    friend ostream& operator << (ostream &out, Time t) {
+        if(t.m < 10)
+            out << t.h << ":0" << t.m;
+        else
+            out << t.h << ":" << t.m;
+        return out;
+    }
+};
+
+int main() {
+    Time t(9, 5);
+    cout << t;
+    return 0;
+}
+
+Output:
+
+9:05
+    </textarea>
+  </li>
+  </ol>
+
+
+<div class="back-home">
+  <button onclick="goHome()">⬅ Main Menu</button>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const textarea = document.getElementById("answer" + id);
+  textarea.style.display = textarea.style.display === "block" ? "none" : "block";
+}
+function goHome() {
+  window.location.href = "index.html";
+}
+</script>
+</body>
+</html>
